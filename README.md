@@ -1,4 +1,4 @@
-# AI Image Generator Free — Colab API V1.0 Trial
+# AI Image Generator Free
 
 獨立試用專案，不修改原 ai-image-generator。GitHub Pages 只能執行靜態網頁；公開頁提供不耗 GPU 的介面示範，真實生圖請啟動本機 Python 控制端，禁止把 Google OAuth 憑證或 HF_TOKEN 放進公開網站。
 
