@@ -1,3 +1,25 @@
+# AI Image Generator Free — V1.2
+
+[網站](https://sharnchen.github.io/ai-image-generator-free/) · [開啟 V1.2 Colab Notebook](https://colab.research.google.com/github/sharnchen/ai-image-generator-free/blob/main/AI_Image_Generator_Free_v1_2.ipynb)
+
+## 免費版：Colab Notebook
+公開網站直接檢查 Cloudflare Worker Health API，可開啟 OAuth/Colab/Drive 真實連線測試。免費 Runtime 的生圖必須在 Colab Notebook 內互動操作，不從外部網站遙控 GPU，不自動切換帳號規避限制。使用者自行選擇 T4、授權 Drive、確認下載容量、執行生圖並在完成後手動刪除 Runtime。
+
+- 模型：Tongyi-MAI/Z-Image-Turbo；預設 768×1280、9 steps、guidance 0。
+- 路徑：/content/drive/MyDrive/AI_Models/HuggingFace/Z-Image-Turbo
+- 權重：檢查官方檔案清單與大小；確認容量後才補齊。完整模型可能超過免費 Drive 空間。
+- 結果：Drive 的 AI_Models/Outputs/Z-Image-Turbo；PNG 與參數 JSON。
+- 進度：Notebook 顯示實際推論步數、時間、VRAM。GPU 可用性、套件相依性、T4 FP16 穩定性及完整推論尚未實測。
+- Cloudflare Worker 不把 Token 回傳 GitHub Pages；不持久化 Refresh Token。公開模型通常不需 HF_TOKEN。
+
+## 官方規範
+https://research.google.com/colaboratory/faq.html
+https://developers.google.com/colab/api/reference/rest
+https://huggingface.co/docs/diffusers/api/pipelines/z_image
+
+## 歷史本機試用
+以下為 V1.0 的歷史本機試用說明；僅在具備適用的 Colab 付費方案及正數 Compute Units 或其他明確允許的環境時使用遠端生圖控制端。免費版請使用 V1.2 Notebook，不使用本機遠端控制端生圖。
+
 # AI Image Generator Free
 
 獨立試用專案，不修改原 ai-image-generator。GitHub Pages 只能執行靜態網頁；公開頁提供不耗 GPU 的介面示範，真實生圖請啟動本機 Python 控制端，禁止把 Google OAuth 憑證或 HF_TOKEN 放進公開網站。
