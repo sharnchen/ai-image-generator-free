@@ -1,6 +1,13 @@
-# AI Image Generator Free — V1.2
+# AI Image Generator Free — V1.2.6
 
 [網站](https://sharnchen.github.io/ai-image-generator-free/) · [開啟 V1.2 Colab Notebook](https://colab.research.google.com/github/sharnchen/ai-image-generator-free/blob/main/AI_Image_Generator_Free_v1_2.ipynb)
+
+## V1.2.6 發布說明
+
+- 網站整合 [自動部署 Notebook](https://ai-image-generator-free.liesharn.workers.dev/deploy/notebook?v=126) 及 OAuth 連線測試。
+- 已部署副本的 Colab 網址可在網站上保存於本機瀏覽器，不將私人 Drive 檔案 ID 提交至公開 GitHub。
+- Worker 先驗證短效簽章表單，再提供 Google OAuth 登入連結；上傳固定 V1.2 Notebook，驗證讀回內容。相同版本重用，不覆蓋既有檔案。
+- Notebook 自身仍為 V1.2；實際 T4 推論尚待測試。未變更共用權限，不保存 Refresh Token。
 
 ## 免費版：Colab Notebook
 公開網站直接檢查 Cloudflare Worker Health API，可開啟 OAuth/Colab/Drive 真實連線測試。免費 Runtime 的生圖必須在 Colab Notebook 內互動操作，不從外部網站遙控 GPU，不自動切換帳號規避限制。使用者自行選擇 T4、授權 Drive、確認下載容量、執行生圖並在完成後手動刪除 Runtime。
