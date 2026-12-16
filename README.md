@@ -16,7 +16,7 @@ PowerShell 使用 .\.venv\Scripts\Activate.ps1 與 $env:IMAGEGEN_DEMO='1'。開�
 2. OAuth consent screen 加入要使用的新 Google 帳號（External / Testing 通常 refresh token 七天到期）。
 3. 停止服務、清除 IMAGEGEN_DEMO，執行 python app.py auth，選擇 Google 帳號。
 4. 執行 python app.py serve，開啟本機網頁，輸入已授權的 Drive 模型資料夾 ID/URL（完整 Diffusers Z-Image-Turbo 格式）。
-5. 選擇 GPU（預設 L4，不自動升級）、輸入 Prompt，送出生圖任務。可能消耗 Compute Units；使用政策與配額仍適用。
+5. 選擇 GPU（預設 T4，不自動升級；預設解析度 768×1280（寬×高））、輸入 Prompt，送出生圖任務。可能消耗 Compute Units；使用政策與配額仍適用。
 6. 生成圖片保存本機 outputs/；模型卸載且 Runtime 刪除確認後才顯示完成。刪除未確認則執行 python app.py cleanup，並至 Colab 確認。
 
 模型需含 model_index.json、transformer、text_encoder、tokenizer、vae、scheduler。已有權重不需 HF_TOKEN；新帳號必須有讀取權限。若需初始化，pip install huggingface_hub google-api-python-client，執行 python prepare_drive.py（會建立新資料夾、消耗磁碟與網路）。HF_TOKEN 僅用本機環境變數，不提交。也可用 --local-model /path/to/model。
