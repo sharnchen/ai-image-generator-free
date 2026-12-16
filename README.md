@@ -1,6 +1,15 @@
-# AI Image Generator Free — V1.2.6
+# AI Image Generator Free — V1.3
 
 [網站](https://sharnchen.github.io/ai-image-generator-free/) · [開啟 V1.2 Colab Notebook](https://colab.research.google.com/github/sharnchen/ai-image-generator-free/blob/main/AI_Image_Generator_Free_v1_2.ipynb)
+
+## V1.3 發布說明
+
+- [Google 授權及 Notebook 管理](https://ai-image-generator-free.liesharn.workers.dev/session)：首次 OAuth offline 授權後，使用 HttpOnly / Secure / SameSite=Lax Cookie 對應 D1 Session。
+- Google Token 以 AES-GCM 加密保存；Session ID 以 SHA-256 雜湊後保存，金鑰透過 HKDF 與現有 Secret 衍生。更換 Google Client Secret 將使舊 Session 失效。
+- Access Token 到期前自動更新；提供手動 Refresh 測試、API 連線檢查、Notebook 查詢／部署、登出。登出刪除本 Session，Google 授權撤銷可從 Google 帳號管理執行。
+- Session 最長 30 天；Google OAuth Testing 模式的 Refresh Token 通常 7 天到期。只有首次登入或授權／Session 失效等情況需重新登入。
+- Google OAuth 與 Colab 網頁登入仍獨立；Notebook 啟動連結帶入帳號提示，但使用者須確認 Colab 帳號。免費運算仍須在 Notebook 內操作。
+- V1.3 程式已部署，尚待真實帳號授權、Cookie 持久化及 Refresh Token 更新端到端驗證。未修改既有 Notebook 或共用權限。
 
 ## V1.2.6 發布說明
 
