@@ -1,0 +1,1 @@
+Original V1.0 package: local Python/JS syntax, local HTTP, simulated generation, cancellation and origin validation passed. Public page and updated proxy retry are publication changes; live Colab OAuth, GPU, Drive, recovery and cleanup not verified. No credentials or credits used.
