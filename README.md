@@ -2,6 +2,17 @@
 
 [網站](https://sharnchen.github.io/ai-image-generator-free/) · [開啟 V1.2 Colab Notebook](https://colab.research.google.com/github/sharnchen/ai-image-generator-free/blob/main/AI_Image_Generator_Free_v1_2.ipynb)
 
+## 本機私人控制台（付費 Colab）
+
+公開 GitHub Pages 只提供入口，不接收登入憑證或代送 GPU 任務。請在跑控制台的同一台電腦開啟 http://127.0.0.1:8765/ 。
+
+1. 安裝 `requirements.txt` 及官方 `google-colab-cli`，確認 `colab --auth=oauth2 whoami` 是 `liesharn@gmail.com` 且 `colab --auth=oauth2 usage` 的餘額為正。CLI 執行檔須在 PATH 或 `~/.local/bin/colab`。
+2. 使用自己的 Google Cloud 專案，啟用 Google Drive API 與 Colab API，並將 Desktop OAuth client 存成不提交的 `client_secret.json`。CLI 的內建 OAuth client 和本控制台使用的 REST API 不互相替代。
+3. 執行 `python app.py auth`，選擇 `liesharn@gmail.com`。現有的同帳號授權會優先重用。可用 `IMAGEGEN_GOOGLE_ACCOUNT` 設定自己的指定帳號，並讓 CLI 使用同一帳號。
+4. 執行 `IMAGEGEN_ENABLE_PAID=1 python app.py serve`。輸入有讀取權限的 Z-Image-Turbo 模型資料夾 ID、Prompt 與 GPU，確認本次可能扣點後送出。正式 submission 預設關閉，不會自動換卡或重建失去的 GPU。
+
+`IMAGEGEN_DEMO=1 python app.py serve` 提供不使用 Google、不扣點、不產圖的測試。實際通過 Drive 驗證、GPU 推論及釋放均須獨立確認。
+
 ## V1.3 發布說明
 
 - [Google 授權及 Notebook 管理](https://ai-image-generator-free.liesharn.workers.dev/session)：首次 OAuth offline 授權後，使用 HttpOnly / Secure / SameSite=Lax Cookie 對應 D1 Session。
