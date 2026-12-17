@@ -231,7 +231,7 @@ async def local_only(request:WebRequest,call_next):
     if request.method not in ('GET','HEAD') and request.headers.get('origin') not in ('http://127.0.0.1:8765','http://localhost:8765'): return JSONResponse({'detail':'Invalid origin'},403)
     response=await call_next(request); response.headers['Cache-Control']='no-store'; return response
 @app.get('/')
-def index(): return HTMLResponse((BASE/'index.html').read_text())
+def index(): return HTMLResponse((BASE/'local.html').read_text(encoding='utf-8'))
 @app.get('/api/account')
 def get_account():
     try: return account()

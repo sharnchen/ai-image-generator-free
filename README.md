@@ -2,6 +2,10 @@
 
 [網站](https://sharnchen.github.io/ai-image-generator-free/) · [開啟 V1.2 Colab Notebook](https://colab.research.google.com/github/sharnchen/ai-image-generator-free/blob/main/AI_Image_Generator_Free_v1_2.ipynb)
 
+## 網站工作台
+
+公開首頁 `index.html` 用於準備並複製 Prompt、開啟 Cloudflare 授權管理，以及部署或在瀏覽器儲存 Notebook 網址。首頁只查詢公開健康狀態，不讀取 Cookie、不驗證個人登入、不提交 GPU 任務。Notebook 仍須在 Colab 內操作；既有私人控制台由 `app.py` 在 127.0.0.1 上提供 `local.html`。
+
 ## 本機私人控制台（付費 Colab）
 
 公開 GitHub Pages 只提供入口，不接收登入憑證或代送 GPU 任務。請在跑控制台的同一台電腦開啟 http://127.0.0.1:8765/ 。
