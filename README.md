@@ -1,6 +1,6 @@
 # AI Image Generator Free — V1.3
 
-[網站](https://sharnchen.github.io/ai-image-generator-free/) · [開啟 V1.2 Colab Notebook](https://colab.research.google.com/github/sharnchen/ai-image-generator-free/blob/main/AI_Image_Generator_Free_v1_2.ipynb)
+[網站](https://sharnchen.github.io/ai-image-generator-free/) · [開啟 V1.2.1 T4 Colab Notebook](https://colab.research.google.com/github/sharnchen/ai-image-generator-free/blob/main/AI_Image_Generator_Free_v1_2.ipynb)
 
 ## 本機私人控制台（付費 Colab）
 
@@ -29,14 +29,14 @@
 - Worker 先驗證短效簽章表單，再提供 Google OAuth 登入連結；上傳固定 V1.2 Notebook，驗證讀回內容。相同版本重用，不覆蓋既有檔案。
 - Notebook 自身仍為 V1.2；實際 T4 推論尚待測試。未變更共用權限，不保存 Refresh Token。
 
-## 免費版：Colab Notebook
+## 免費版：Colab Notebook（V1.2.1 T4）
 公開網站直接檢查 Cloudflare Worker Health API，可開啟 OAuth/Colab/Drive 真實連線測試。免費 Runtime 的生圖必須在 Colab Notebook 內互動操作，不從外部網站遙控 GPU，不自動切換帳號規避限制。使用者自行選擇 T4、授權 Drive、確認下載容量、執行生圖並在完成後手動刪除 Runtime。
 
-- 模型：Tongyi-MAI/Z-Image-Turbo；預設 768×1280、9 steps、guidance 0。
+- 模型：Tongyi-MAI/Z-Image-Turbo；預設 512×768、9 steps、guidance 0。Transformer 與 Qwen3 Text Encoder 分別以 bitsandbytes NF4 低記憶體載入；T4 預設 FP32 計算（FP16 為實驗選項）。Google Drive 原始模型不變，Colab SSD 暫存可選。
 - 路徑：/content/drive/MyDrive/AI_Models/HuggingFace/Z-Image-Turbo
 - 權重：檢查官方檔案清單與大小；確認容量後才補齊。完整模型可能超過免費 Drive 空間。
 - 結果：Drive 的 AI_Models/Outputs/Z-Image-Turbo；PNG 與參數 JSON。
-- 進度：Notebook 顯示實際推論步數、時間、VRAM。GPU 可用性、套件相依性、T4 FP16 穩定性及完整推論尚未實測。
+- 進度：Notebook 顯示實際推論步數、時間、系統 RAM、VRAM、峰值 GPU 記憶體，並檢查非有限 latent。Notebook JSON 與 Python 語法已檢查；實際 Colab T4 模型載入、依賴相容性及生圖尚待驗證。已保存至 Drive 的舊 Notebook 不會自動更新，請從 GitHub 重新開啟。
 - Cloudflare Worker 不把 Token 回傳 GitHub Pages；不持久化 Refresh Token。公開模型通常不需 HF_TOKEN。
 
 ## 官方規範
