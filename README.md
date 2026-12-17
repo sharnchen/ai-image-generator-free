@@ -4,14 +4,14 @@
 
 ## V2.0 全自動付費 Colab
 - 既有 OAuth Session、prompt=none 與 Refresh Token 自動續期。使用配置中的付費 Google 帳號，首次授權後毋須手動登入 Colab Notebook；Google 授權撤銷／到期仍須重新授權。
-- GitHub Pages 直接切換至同源的安全 Worker 工作台。輸入 Prompt、GPU / RAM、解析度、Steps、Seed，按「開始自動生圖」。預設 L4 / 高 RAM、768×1280、9 steps、Seed 42，使用者可選 T4 或 A100；不自動升級硬體。
-- Cloudflare Workflows 與 D1 持久化任務：驗證 Pro/Pro+、所選 GPU 與 RAM 資格；建立專屬 Colab Runtime、使用官方 Colab MCP 建立 Jupyter session 並執行 Z-Image-Turbo；以唯一任務與 execution ID 防止重複提交。
+- GitHub Pages 直接切換至同源的安全 Worker 工作台。輸入 Prompt、GPU / RAM、解析度、Steps、Seed，按「開始自動生圖」。預設優先 L4，僅選擇 Google 回報可用之 RAM 規格（不自動升級 GPU）；768×1280、9 steps、Seed 42，可選 T4 或 A100。自動檢查 MCP 工具清單，檢查失敗不申請 GPU。
+- Cloudflare Workflows 與 D1 持久化任務：驗證 Pro/Pro+、所選 GPU 與 RAM 資格；建立專屬 Colab Runtime、使用官方 Colab MCP 建立 Jupyter session 並執行 Z-Image-Turbo；以唯一任務與 execution ID 防止重複提交。沿用 Notebook 的 Transformer／Text Encoder NF4 量化，T4 使用 FP32 計算，L4／A100 使用原生 BF16，檢查 NaN/Inf latent 與近黑圖。
 - 優先從配置的 Drive 模型資料夾讀取完整官方格式權重。透過限定本任務、本模型檔案的下載能力存取，Google OAuth 憑證不交給 Colab kernel。若資料夾不完整則從公開 Hugging Face 官方模型下載至此次 Runtime，不改寫 Drive 模型。
 - 生成的 PNG 經 Worker 驗證後存入使用者 Google Drive 根目錄，以私有檔案回傳至網站。完成、失敗或取消均嘗試清理本工作建立的 Runtime，並確認已刪除；未能確認清理時阻止新任務，提供重試。
 - 關閉頁面時已提交的 Workflow 仍會繼續。重新開啟即可查看活動任務及最近結果。
 - 按下生圖代表同意消耗既有付費 Compute Units，網站不購買額度。Google subscription API 不提供 Compute Units 餘額，請先確認正數餘額。免費帳號不會申請遠端 GPU；實際 GPU 容量仍由 Google 決定。
 - Worker 程式：`worker-v2.mjs`。部署需 Cloudflare D1 `OAUTH_DB`、Workflows `GENERATE_WORKFLOW`（`ImageGenerationWorkflow`）、既有 OAuth client/config/Secret、授權帳號及模型資料夾等 bindings。沒有私人憑證放進公開 repository。
-- 已驗證：JS/Python 語法、模擬成功與失敗/清理流程、實際 Cloudflare Workflow 與 D1 無 GPU 自我測試、正式網站登入及 Refresh Token 自動更新。真實付費 GPU 推論及 PNG 回傳待首筆使用者提交驗證。
+- 已驗證：JS/Python 語法、模擬成功與失敗/清理流程、實際 Cloudflare Workflow 與 D1 無 GPU 自我測試、正式網站登入及 Refresh Token 自動更新、Google 實際回報 Pro 方案、MCP 可用以及 T4/L4/A100 資格。真實付費 GPU 推論及 PNG 回傳待首筆使用者提交驗證。
 
 ---
 
