@@ -90,7 +90,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function sessionResponse(content,status=200,cookies=[]){
  const h=new Headers({...headers,'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; img-src 'self' blob:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"});
  for(const c of cookies)h.append('Set-Cookie',c);
- return new Response('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Image Generator · V2.1.2</title><style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#0c111b;color:#e7edf7;font:15px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}main{max-width:1220px;margin:0 auto;padding:24px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}h1{font-size:26px;line-height:1.2;margin:0 0 6px;font-weight:720;letter-spacing:-.7px}h2{font-size:18px;margin:0 0 14px}h3{font-size:16px;margin:0 0 9px}p{margin:8px 0;color:#a8b5c9}a{color:#a7d7ff;text-decoration:none}a:hover{text-decoration:underline}.sub{font-size:13px;color:#8da2bc}.account{text-align:right;font-size:13px;color:#c9d5e7;overflow-wrap:anywhere}.account strong{color:#e6f3ff}.layout{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(300px,1fr);gap:18px;align-items:start}.panel{background:#141e2d;border:1px solid #29384d;border-radius:14px;padding:20px;margin:0 0 16px;box-shadow:0 12px 30px #02061728}.field{display:block;font-size:13px;font-weight:600;color:#bfd0e3;margin:0 0 6px}textarea,input,select,button{font:inherit;color:inherit}textarea,input,select{width:100%;border:1px solid #36475e;background:#0b1522;border-radius:8px;padding:11px 12px;outline:0}textarea:focus,input:focus,select:focus{border-color:#63b3ff;box-shadow:0 0 0 2px #356ebc55}textarea{min-height:225px;resize:vertical;line-height:1.6}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}.seed-wrap{display:flex;gap:8px}.seed-wrap button{padding:8px 12px}.buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}button,.button{cursor:pointer;border:1px solid #39506c;border-radius:8px;background:#23334a;padding:10px 14px;font-weight:600;text-align:center}.primary{display:block;width:100%;background:#4d90eb;color:#091728;border-color:#77b8ff;margin-top:16px;font-size:16px;font-weight:750}.primary:hover{background:#81baff}button:disabled{opacity:.5;cursor:not-allowed}button[hidden],a[hidden],img[hidden],div[hidden]{display:none}.muted{font-size:12px;color:#91a2b9}.image-wrap{background:#0b1421;border:1px solid #26374c;border-radius:10px;min-height:330px;display:grid;place-items:center;overflow:hidden}.image-wrap img{display:block;max-width:100%;max-height:680px;object-fit:contain}.image-wrap img[hidden]{display:none}.placeholder{color:#778ca6;padding:35px;text-align:center}.status-line{display:flex;gap:10px;justify-content:space-between;align-items:center}.status{font-size:13px;font-weight:700;color:#9ecfff;background:#20334d;padding:5px 10px;border-radius:20px}.status[data-state="done"]{color:#7ee6b6;background:#143c35}.status[data-state="failed"],.status[data-state="cleanup_failed"]{color:#ffc0a0;background:#49302f}progress{appearance:none;width:100%;height:9px;border-radius:9px;background:#243348;margin:13px 0}progress::-webkit-progress-bar{background:#243348;border-radius:9px}progress::-webkit-progress-value{background:#5a9ff1;border-radius:9px}progress::-moz-progress-bar{background:#5a9ff1;border-radius:9px}.meta{font-size:12px;color:#96a9c1;min-height:18px;overflow-wrap:anywhere}.alert{margin-top:10px;color:#9fc7ec;font-size:13px;overflow-wrap:anywhere}.alert.warn{color:#ffd1a0}.warntext{color:#f4c494;font-size:12px}details{border-top:1px solid #2e3d52;padding-top:12px;margin-top:12px}summary{cursor:pointer;font-weight:600;color:#b8c8de}details form{display:inline-block;margin:6px 5px 0 0}pre{padding:12px;background:#0b1421;border-radius:8px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}footer{color:#899bb0;font-size:12px;margin-top:12px}@media(max-width:800px){main{padding:15px}.layout{grid-template-columns:1fr}header{flex-direction:column;gap:6px}.account{text-align:left}.image-wrap{min-height:240px}}</style></head><body><main>'+content+'</main></body></html>',{status,headers:h});
+ return new Response('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Image Generator · V2.1.3</title><style>*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#0c111b;color:#e7edf7;font:15px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}main{max-width:1220px;margin:0 auto;padding:24px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}h1{font-size:26px;line-height:1.2;margin:0 0 6px;font-weight:720;letter-spacing:-.7px}h2{font-size:18px;margin:0 0 14px}h3{font-size:16px;margin:0 0 9px}p{margin:8px 0;color:#a8b5c9}a{color:#a7d7ff;text-decoration:none}a:hover{text-decoration:underline}.sub{font-size:13px;color:#8da2bc}.account{text-align:right;font-size:13px;color:#c9d5e7;overflow-wrap:anywhere}.account strong{color:#e6f3ff}.layout{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(300px,1fr);gap:18px;align-items:start}.panel{background:#141e2d;border:1px solid #29384d;border-radius:14px;padding:20px;margin:0 0 16px;box-shadow:0 12px 30px #02061728}.field{display:block;font-size:13px;font-weight:600;color:#bfd0e3;margin:0 0 6px}textarea,input,select,button{font:inherit;color:inherit}textarea,input,select{width:100%;border:1px solid #36475e;background:#0b1522;border-radius:8px;padding:11px 12px;outline:0}textarea:focus,input:focus,select:focus{border-color:#63b3ff;box-shadow:0 0 0 2px #356ebc55}textarea{min-height:225px;resize:vertical;line-height:1.6}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}.seed-wrap{display:flex;gap:8px}.seed-wrap button{padding:8px 12px}.buttons{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}button,.button{cursor:pointer;border:1px solid #39506c;border-radius:8px;background:#23334a;padding:10px 14px;font-weight:600;text-align:center}.primary{display:block;width:100%;background:#4d90eb;color:#091728;border-color:#77b8ff;margin-top:16px;font-size:16px;font-weight:750}.primary:hover{background:#81baff}button:disabled{opacity:.5;cursor:not-allowed}button[hidden],a[hidden],img[hidden],div[hidden]{display:none}.muted{font-size:12px;color:#91a2b9}.image-wrap{background:#0b1421;border:1px solid #26374c;border-radius:10px;min-height:330px;display:grid;place-items:center;overflow:hidden}.image-wrap img{display:block;max-width:100%;max-height:680px;object-fit:contain}.image-wrap img[hidden]{display:none}.placeholder{color:#778ca6;padding:35px;text-align:center}.status-line{display:flex;gap:10px;justify-content:space-between;align-items:center}.status{font-size:13px;font-weight:700;color:#9ecfff;background:#20334d;padding:5px 10px;border-radius:20px}.status[data-state="done"]{color:#7ee6b6;background:#143c35}.status[data-state="failed"],.status[data-state="cleanup_failed"]{color:#ffc0a0;background:#49302f}progress{appearance:none;width:100%;height:9px;border-radius:9px;background:#243348;margin:13px 0}progress::-webkit-progress-bar{background:#243348;border-radius:9px}progress::-webkit-progress-value{background:#5a9ff1;border-radius:9px}progress::-moz-progress-bar{background:#5a9ff1;border-radius:9px}.meta{font-size:12px;color:#96a9c1;min-height:18px;overflow-wrap:anywhere}.alert{margin-top:10px;color:#9fc7ec;font-size:13px;overflow-wrap:anywhere}.alert.warn{color:#ffd1a0}.warntext{color:#f4c494;font-size:12px}details{border-top:1px solid #2e3d52;padding-top:12px;margin-top:12px}summary{cursor:pointer;font-weight:600;color:#b8c8de}details form{display:inline-block;margin:6px 5px 0 0}pre{padding:12px;background:#0b1421;border-radius:8px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}footer{color:#899bb0;font-size:12px;margin-top:12px}@media(max-width:800px){main{padding:15px}.layout{grid-template-columns:1fr}header{flex-direction:column;gap:6px}.account{text-align:left}.image-wrap{min-height:240px}}</style></head><body><main>'+content+'</main></body></html>',{status,headers:h});
 }
 
 function requestCookie(req,name){return (req.headers.get('Cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(name+'='))?.slice(name.length+1)||''}
@@ -207,7 +207,7 @@ async function colabMcpProbe(token){
 
 async function sessionPage(env,s,result=null,cookies=[],status=200){
  const details=result?'<details open><summary>系統檢查結果</summary><pre>'+esc(JSON.stringify(result,null,2))+'</pre></details>':'';
- const title='<div><h1>AI Image Generator</h1><div class="sub">Z-Image-Turbo · 全自動 Colab GPU · V2.1.2</div></div>';
+ const title='<div><h1>AI Image Generator</h1><div class="sub">Z-Image-Turbo · 全自動 Colab GPU · V2.1.3</div></div>';
  if(!s)return sessionResponse('<header>'+title+'</header><section class="panel"><h2>登入 Google</h2><p>使用已授權的 Colab 付費帳號。首次完成授權後，網站會自動重用 Refresh Token；Google 要求重新登入時才需操作。</p><div class="buttons"><a class="button primary" href="/auth/google/silent">嘗試免確認登入</a><a class="button" href="/auth/google/start">首次授權／重新登入</a></div>'+details+'</section>',status,cookies);
  const csrf=await issueDeployToken(env,s.row.sid_hash);
  const refreshAvailable=goodToken(s.data.refresh);
@@ -216,7 +216,7 @@ async function sessionPage(env,s,result=null,cookies=[],status=200){
  const preview='<section class="panel"><h2>生成結果</h2><div class="image-wrap"><div id="placeholder" class="placeholder">生成完成後，圖片將自動出現在此處。</div><img id="image" alt="生成圖片" hidden></div><div class="buttons"><a id="download" class="button" hidden>下載 PNG</a><a id="drive" class="button" target="_blank" rel="noopener noreferrer" hidden>在 Google Drive 開啟</a></div></section>';
  const progress='<section class="panel"><div class="status-line"><h2>執行進度</h2><span id="badge" class="status">等待任務</span></div><div class="muted">目前正在處理</div><div id="detail" role="status" aria-live="polite" style="font-size:16px;font-weight:650;margin:4px 0 8px">等待提交</div><progress id="bar" max="100" value="0"></progress><div class="status-line"><span id="meta" class="meta"></span><span id="percent" class="muted">—</span></div><div id="live" class="muted" style="margin:8px 0"></div><div id="phase-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:5px 10px;margin:12px 0;font-size:12px"></div><p class="muted">整體百分比為階段估算；下載及推論按實際回報計算。等待回報時不虛增進度。</p><div class="buttons"><button id="cancel" hidden>取消並清理 GPU</button><button id="retry" hidden>重試提交相同任務</button><button id="cleanup" hidden>重試 GPU 清理</button></div></section>';
  const admin='<details><summary>系統／授權管理</summary><p class="muted">正式生圖不需要開啟 Colab Notebook 或掛載 Drive。OAuth 由 Worker 使用加密 Session 管理；Google OAuth Testing 授權可能在 7 天內到期。</p>'+adminForm('mcp','檢查 MCP / GPU 資格')+adminForm('check','檢查 Colab / Drive API')+(refreshAvailable?adminForm('refresh','測試 Refresh Token'):'<a class="button" href="/auth/google/start">取得 Refresh Token</a>')+adminForm('logout','登出')+'<p><a href="https://colab.research.google.com/" rel="noreferrer" target="_blank">Colab Runtime 管理</a></p></details>';
- return sessionResponse('<header>'+title+'<div class="account"><strong id="account">'+esc(s.row.email)+'</strong><div id="auth-status">'+(refreshAvailable?'已登入 · OAuth 自動續期':'短效授權')+'</div></div></header><div class="layout"><div>'+form+progress+'</div><div>'+preview+'</div></div>'+admin+details+'<footer>每個帳號一次只執行一個生圖任務。僅清理本網站建立的專屬 GPU。</footer><script src="/imagegen-app.js?v=212" defer></script>',status,cookies);
+ return sessionResponse('<header>'+title+'<div class="account"><strong id="account">'+esc(s.row.email)+'</strong><div id="auth-status">'+(refreshAvailable?'已登入 · OAuth 自動續期':'短效授權')+'</div></div></header><div class="layout"><div>'+form+progress+'</div><div>'+preview+'</div></div>'+admin+details+'<footer>每個帳號一次只執行一個生圖任務。僅清理本網站建立的專屬 GPU。</footer><script src="/imagegen-app.js?v=213" defer></script>',status,cookies);
 }
 
 async function sessionAction(req,env){
@@ -247,7 +247,7 @@ async function sessionAction(req,env){
 }
 
 
-const GEN_VERSION='2.1.2';
+const GEN_VERSION='2.1.3';
 const LAUNCH_PY="import base64, pathlib, subprocess, sys, os, fcntl\nroot=pathlib.Path('/content/imagegen-'+JOB_ID)\nroot.mkdir(parents=True,exist_ok=True)\nos.chmod(root,0o700)\nwith (root/'launch.lock').open('a') as lock:\n    fcntl.flock(lock,fcntl.LOCK_EX)\n    marker=root/'launch.pid'\n    if not marker.exists():\n        script=root/'run.py'\n        script.write_bytes(base64.urlsafe_b64decode(SCRIPT+'==='))\n        os.chmod(script,0o600)\n        child=subprocess.Popen([sys.executable,str(script)],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)\n        marker.write_text(str(child.pid))\nprint('imagegen launch accepted')\n";
 const COLAB_API='https://colaboratory.googleapis.com';
 const MODEL_PY="# Server-managed Colab job. No Google OAuth access or refresh tokens in the kernel.\nimport base64, json, os, pathlib, sys, subprocess, time, shutil, hashlib, gc\nfrom urllib.parse import quote\nimport threading\n_LOCK=threading.Lock()\n_STOP=threading.Event()\n_LAST={}\n_SEQ=0\n_PHASE=4\ndef _write_locked():\n    global _SEQ\n    if not _LAST: return\n    _SEQ+=1\n    data=dict(_LAST,seq=_SEQ,heartbeat=time.time())\n    tmp=STATUS.with_suffix('.tmp')\n    tmp.write_text(json.dumps(data,ensure_ascii=False))\n    tmp.replace(STATUS)\ndef _heartbeat():\n    while not _STOP.wait(12):\n        with _LOCK: _write_locked()\n\nROOT=pathlib.Path('/content/imagegen-'+CFG['id'])\nROOT.mkdir(parents=True,exist_ok=True)\nSTATUS=ROOT/'status.json'\nRESULT=ROOT/'result.png'\ndef report(stage,detail='',phase=None,**kw):\n    global _PHASE,_LAST\n    if phase is not None: _PHASE=phase\n    with _LOCK:\n        _LAST=dict(stage=stage,detail=detail,phase=_PHASE,updated=time.time(),**kw)\n        _write_locked()\ndef run():\n    if RESULT.is_file() and RESULT.stat().st_size>8:\n        report('ready','PNG 已生成',phase=16); return\n    report('environment','安裝 Diffusers、Transformers、BitsAndBytes 等套件',phase=5)\n    subprocess.run([sys.executable,'-m','pip','install','-q','diffusers>=0.36.0,<1','transformers>=4.57,<6','accelerate>=1.1,<2','huggingface_hub>=0.34,<3','safetensors','sentencepiece','bitsandbytes>=0.46.1,<1','psutil'], check=True,timeout=600,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)\n    report('environment','匯入套件與檢查 CUDA',phase=6)\n    import requests, torch\n    from huggingface_hub import HfApi,hf_hub_download\n    from diffusers import ZImagePipeline, ZImageTransformer2DModel, AutoencoderKL, BitsAndBytesConfig as DiffusersBNB\n    from transformers import AutoModel, BitsAndBytesConfig as TransformersBNB\n    import bitsandbytes as bnb\n    if not torch.cuda.is_available(): raise RuntimeError('CUDA unavailable')\n    gpu=torch.cuda.get_device_name(0)\n    repo='Tongyi-MAI/Z-Image-Turbo'\n    report('weights','比對 Hugging Face 模型清單與 Drive 檔案',phase=7,gpu=gpu)\n    info=HfApi().model_info(repo,files_metadata=True)\n    paths=('scheduler/','text_encoder/','tokenizer/','transformer/','vae/')\n    required=[s for s in info.siblings if s.rfilename=='model_index.json' or (s.rfilename.startswith(paths) and s.rfilename.endswith(('.json','.safetensors','.txt','.model','.tiktoken','.jinja')))]\n    if not required or not all(s.size is not None for s in required): raise RuntimeError('Model manifest unavailable')\n    total=sum(s.size for s in required)\n    model=ROOT/'model'\n    model.mkdir(exist_ok=True)\n    existing=sum(s.size for s in required if (model/s.rfilename).is_file() and (model/s.rfilename).stat().st_size==s.size)\n    if shutil.disk_usage(model).free < total-existing+2*1024**3: raise RuntimeError('Runtime disk space insufficient')\n    manifest={f['path']:f for f in CFG.get('manifest',[])}\n    drive_complete=all(s.rfilename in manifest and int(manifest[s.rfilename]['size'])==s.size for s in required)\n    source='Google Drive' if drive_complete else 'Hugging Face 官方模型'\n    report('weights','準備傳輸模型：'+source,phase=8,gpu=gpu,bytes_total=total,bytes_done=existing,files_done=0,files_total=len(required),source=source)\n    if drive_complete:\n        try:\n            done=0\n            for idx,s in enumerate(required):\n                p=model/s.rfilename; p.parent.mkdir(parents=True,exist_ok=True); f=manifest[s.rfilename]\n                if p.is_file() and p.stat().st_size==s.size:\n                    done+=s.size; continue\n                report('weights','下載 '+s.rfilename,phase=8,gpu=gpu,source=source,bytes_done=done,bytes_total=total,files_done=idx,files_total=len(required))\n                tmp=p.with_suffix(p.suffix+'.part'); n=0; digest=hashlib.md5(); last=0\n                with requests.get(CFG['endpoint']+'/'+quote(f['id'],safe=''),headers={'Authorization':'Bearer '+CFG['capability']},stream=True,timeout=(25,120),allow_redirects=False) as resp:\n                    if resp.status_code!=200: raise RuntimeError('Drive model transfer HTTP '+str(resp.status_code))\n                    with tmp.open('wb') as out:\n                        for chunk in resp.iter_content(4*1024*1024):\n                            if not chunk: continue\n                            out.write(chunk); n+=len(chunk); digest.update(chunk)\n                            if time.monotonic()-last>3:\n                                report('weights','Google Drive · '+s.rfilename,phase=8,gpu=gpu,source=source,bytes_done=done+n,bytes_total=total,files_done=idx,files_total=len(required)); last=time.monotonic()\n                    if n!=s.size or (f.get('md5') and digest.hexdigest()!=f['md5']): raise RuntimeError('Drive model file integrity mismatch')\n                tmp.replace(p); done+=n\n                report('weights','已完成 '+s.rfilename,phase=8,gpu=gpu,source=source,bytes_done=done,bytes_total=total,files_done=idx+1,files_total=len(required))\n        except (requests.RequestException,RuntimeError):\n            source='Hugging Face 官方模型'\n            drive_complete=False\n            report('weights','Drive 傳輸失敗，改用 Hugging Face 官方模型',phase=8,gpu=gpu,source=source)\n    if not drive_complete:\n        done=0\n        for idx,s in enumerate(required):\n            report('weights','Hugging Face · '+s.rfilename,phase=8,gpu=gpu,source=source,bytes_done=done,bytes_total=total,files_done=idx,files_total=len(required))\n            if not (model/s.rfilename).is_file() or (model/s.rfilename).stat().st_size!=s.size:\n                hf_hub_download(repo_id=repo,revision=info.sha,filename=s.rfilename,local_dir=str(model))\n            if (model/s.rfilename).stat().st_size!=s.size: raise RuntimeError('Incomplete model')\n            done+=s.size\n            report('weights','已完成 '+s.rfilename,phase=8,gpu=gpu,source=source,bytes_done=done,bytes_total=total,files_done=idx+1,files_total=len(required))\n    report('weights','驗證模型檔案完整性',phase=9,gpu=gpu,source=source,bytes_done=total,bytes_total=total,files_done=len(required),files_total=len(required))\n    for s in required:\n        if not (model/s.rfilename).is_file() or (model/s.rfilename).stat().st_size!=s.size: raise RuntimeError('Incomplete model')\n    report('loading','檢查 VRAM 與 NF4 CUDA 相容性',phase=10,gpu=gpu,source=source)\n    major,_=torch.cuda.get_device_capability(0)\n    # Native BF16 on L4/A100. T4 uses FP32 compute to avoid FP16 latent overflow.\n    dtype=torch.bfloat16 if major>=8 and torch.cuda.is_bf16_supported() else torch.float32\n    device=torch.device('cuda:0')\n    if torch.cuda.mem_get_info(0)[0]<11*2**30: raise RuntimeError('GPU free VRAM below 11 GiB')\n    smoke=bnb.nn.Linear4bit(64,64,bias=False,compute_dtype=dtype,quant_type='nf4').to(device)\n    with torch.inference_mode():\n        probe=smoke(torch.ones((1,64),device=device,dtype=dtype))\n        if not bool(torch.isfinite(probe).all().item()): raise RuntimeError('NF4 CUDA smoke test failed')\n    del smoke,probe; gc.collect(); torch.cuda.empty_cache()\n    qkw=dict(load_in_4bit=True,bnb_4bit_quant_type='nf4',bnb_4bit_use_double_quant=True,bnb_4bit_compute_dtype=dtype)\n    common=dict(local_files_only=True,low_cpu_mem_usage=True,use_safetensors=True,device_map={'':0},torch_dtype=dtype)\n    report('loading','載入 Transformer · NF4 量化權重',phase=11,gpu=gpu,source=source)\n    transformer=ZImageTransformer2DModel.from_pretrained(str(model),subfolder='transformer',quantization_config=DiffusersBNB(**qkw),**common)\n    if not any(isinstance(m,bnb.nn.Linear4bit) for m in transformer.modules()): raise RuntimeError('Transformer not quantized')\n    gc.collect(); torch.cuda.empty_cache()\n    report('loading','載入 Text Encoder · NF4 量化權重',phase=12,gpu=gpu,source=source)\n    text_encoder=AutoModel.from_pretrained(str(model/'text_encoder'),quantization_config=TransformersBNB(**qkw),attn_implementation='sdpa',**common)\n    if not any(isinstance(m,bnb.nn.Linear4bit) for m in text_encoder.modules()): raise RuntimeError('Text encoder not quantized')\n    gc.collect(); torch.cuda.empty_cache()\n    report('loading','載入 VAE · FP32',phase=13,gpu=gpu,source=source)\n    vae=AutoencoderKL.from_pretrained(str(model),subfolder='vae',torch_dtype=torch.float32,low_cpu_mem_usage=True,local_files_only=True,use_safetensors=True).to(device)\n    vae.enable_tiling(); vae.enable_slicing()\n    report('loading','組合 Pipeline、Tokenizer 與 Scheduler',phase=14,gpu=gpu,source=source)\n    pipe=ZImagePipeline.from_pretrained(str(model),transformer=transformer,text_encoder=text_encoder,vae=vae,torch_dtype=dtype,local_files_only=True,use_safetensors=True,low_cpu_mem_usage=True)\n    pipe.transformer.eval(); pipe.text_encoder.eval(); pipe.vae.eval()\n    # Quantized modules are placed on the selected GPU directly, without .to() or CPU offload.\n    del transformer,text_encoder,vae\n    t0=time.monotonic()\n    def callback(pipeline,i,timestep,kwargs):\n        report('inference',f'Step {i+1}/{getattr(pipeline,\"num_timesteps\",CFG[\"steps\"])}',phase=15,step=i+1,total=getattr(pipeline,'num_timesteps',CFG['steps']),gpu=gpu,vram_mb=round(torch.cuda.memory_allocated()/1024**2),source=source)\n        latent=kwargs.get('latents')\n        if latent is not None and not bool(torch.isfinite(latent).all().item()): raise RuntimeError('NaN or Inf latent')\n        return kwargs\n    report('inference','編碼 Prompt，準備第一個推論步驟',phase=15,step=0,total=CFG['steps'],gpu=gpu,source=source)\n    try:\n        with torch.inference_mode():\n            image=pipe(prompt=CFG['prompt'],height=CFG['height'],width=CFG['width'],num_inference_steps=CFG['steps'],guidance_scale=0.0,generator=torch.Generator('cpu').manual_seed(CFG['seed']),callback_on_step_end=callback,callback_on_step_end_tensor_inputs=['latents'],max_sequence_length=256).images[0]\n        import numpy as np\n        if np.asarray(image).max()<=2: raise RuntimeError('Generated image is nearly black')\n        report('saving','驗證圖片並儲存 PNG',phase=16,gpu=gpu,source=source)\n        image.save(ROOT/'result.tmp',format='PNG')\n        (ROOT/'result.tmp').replace(RESULT)\n        del image\n    finally:\n        del pipe; gc.collect(); torch.cuda.empty_cache()\n    report('ready','PNG 已生成，等待傳輸',phase=16,gpu=gpu,source=source,seconds=round(time.monotonic()-t0,1))\nthreading.Thread(target=_heartbeat,daemon=True).start()\ntry:\n    report('environment','Colab 子程序已啟動',phase=4)\n    run()\nexcept Exception as e:\n    detail=str(e)\n    for secret in (CFG.get('capability'),):\n        if secret: detail=detail.replace(secret,'[redacted]')\n    report('failed',type(e).__name__+(': '+detail[:160] if isinstance(e,RuntimeError) else ''))\n    raise RuntimeError('Image generation failed; see job status') from None\nfinally:\n    _STOP.set()\n    CFG.pop('capability',None)\n    try: pathlib.Path(__file__).unlink(missing_ok=True)\n    except Exception: pass\n";
@@ -320,7 +320,7 @@ async function mcpCall(token,name,args,signal){
 async function jobRow(env,id){return env.OAUTH_DB.prepare('SELECT * FROM imagegen_jobs WHERE id=?').bind(id).first()}
 async function jobUpdate(env,id,patch){
  const keys=Object.keys(patch);
- const valid=['active','stage','detail','cipher','runtime','manifest','result_file','cancel_requested','operation','spec','output_id','cleanup_target_stage','cleanup_attempt'];
+ const valid=['active','stage','detail','cipher','runtime','manifest','result_file','cancel_requested','operation','spec','output_id','cleanup_target_stage','cleanup_attempt','cleanup_detail','workflow_instance','monitor_started'];
  if(!keys.length||keys.some(k=>!valid.includes(k)))throw new GenError('job_update_invalid');
  await env.OAUTH_DB.prepare('UPDATE imagegen_jobs SET '+keys.map(k=>k+'=?').join(',')+',updated=? WHERE id=?').bind(...keys.map(k=>patch[k]),now(),id).run();
 }
@@ -533,7 +533,7 @@ async function saveResult(env,id){
  if(result.id!==fid||!result.ownedByMe||Number(result.size)!==bytes.length)throw new GenError('drive_output_verify_failed');
  await jobUpdate(env,id,{result_file:fid});return fid;
 }
-function publicJob(r){return {id:r.id,stage:r.stage,detail:publicDetail(r),active:!!r.active,cancel_requested:!!r.cancel_requested,created:r.created,updated:r.updated,has_image:!!r.result_file,image:r.result_file?'/api/jobs/'+r.id+'/image':null,drive_url:r.result_file?'https://drive.google.com/open?id='+encodeURIComponent(r.result_file):null,cleanup_required:r.stage==='cleanup_failed',last_progress_phase:publicFailurePhase(r)??readProgress(r)?.phase??null,...((r.stage==='running'&&!r.cancel_requested)?applyProgress({},readProgress(r),readProgress(r)?.mode||'push'):{})}}
+function publicJob(r){return {id:r.id,stage:r.stage,detail:publicDetail(r),active:!!r.active,cancel_requested:!!r.cancel_requested,created:r.created,updated:r.updated,has_image:!!r.result_file,image:r.result_file?'/api/jobs/'+r.id+'/image':null,drive_url:r.result_file?'https://drive.google.com/open?id='+encodeURIComponent(r.result_file):null,cleanup_required:r.stage==='cleanup_failed',cleanup_retry_remaining:Math.max(0,3-(Number(r.cleanup_attempt)||0)),last_progress_phase:publicFailurePhase(r)??readProgress(r)?.phase??null,...((r.stage==='running'&&!r.cancel_requested||['cleanup','cleanup_failed','failed','cancelled'].includes(r.stage))?applyProgress({},readProgress(r),readProgress(r)?.mode||'push'):{})}}
 const wfConfig={retries:{limit:3,delay:'15 seconds',backoff:'exponential'},timeout:'12 minutes'};
 const shortConfig={retries:{limit:2,delay:'10 seconds',backoff:'exponential'},timeout:'3 minutes'};
 // Complete retry config; retry is safe because the runtime launch script has a job-specific lock and PID marker.
@@ -546,6 +546,7 @@ function buildLaunchCode(id,cfg){
 const failurePhaseLabels=['等待任務','帳號與 GPU 驗證','配置 GPU','建立 Jupyter 工作階段','啟動 Python','安裝套件','匯入套件與 CUDA','比對模型清單','傳輸模型權重','驗證模型檔案','VRAM / NF4 測試','載入 Transformer','載入 Text Encoder','載入 VAE','組合 Pipeline','逐步推論','生成 PNG','上傳 Google Drive','釋放 GPU'];
 function failureCode(e){
  const m=String(e?.message||'');
+ if(/too many subrequests/i.test(m))return 'worker_subrequest_limit';
  if(/(?:retries|retry).*(?:delay|config|invalid|required)|(?:delay|config).*(?:retries|retry)|invalid.*(?:step|timeout)/i.test(m))return 'workflow_step_config_invalid';
  // Workflow replay can deserialize custom errors as ordinary Error objects.
  if(/^(?:cancelled|generation_timeout|progress_heartbeat_timeout|python_(?:launch|inference)_failed|paid_colab_required|selected_gpu_or_shape_not_eligible|session_name_mismatch|model_folder_too_large|invalid_(?:runtime_(?:file|endpoint)|png|operation_name)|image_too_large|operation_pending|runtime_(?:connection_unavailable|creation_state_unconfirmed|deletion_not_confirmed|ownership_mismatch|spec_mismatch|spec_missing)|job_(?:credentials_unavailable|reauthorization_required|scope_missing|token_refresh_failed|update_invalid|insert_failed)|drive_(?:id_creation_failed|output_conflict|output_verify_failed)|cleanup_operation_failed|mcp_(?:incomplete_response|invalid_json|missing_structured_result|not_ready|response_id_mismatch|response_too_large|tool_(?:create_session|execute_code)_failed)|(?:mcp_http|google_http|cleanup_http|operation_wait_http|result_download_http|drive_output_check_http|drive_output_upload_http|colab_runtime_error)_\d{1,4}|mcp_rpc_(?:-?\d{1,8}|error))$/.test(m))return m;
@@ -554,9 +555,181 @@ function failureCode(e){
 function publicDetail(row){return String(row.detail||'').replace(/^\[P\d{1,2}\] /,'')}
 function publicFailurePhase(row){const m=String(row.detail||'').match(/^\[P(\d{1,2})\] /);return m?Number(m[1]):null}
 
+
+const MONITOR_BATCH_SIZE=5, MAX_AUTO_CLEANUP_ATTEMPTS=3;
+const TERMINAL_WORKFLOW=new Set(['complete','errored','terminated']);
+function continuationId(id,kind,n=0){return kind==='monitor'?'m-'+id+'-'+n:kind==='save'?'s-'+id:'c-'+id+'-'+n}
+function continuationParams(id,instance){
+ if(instance===id)return {id};
+ if(instance===continuationId(id,'save'))return {id,kind:'save'};
+ for(const kind of ['monitor','cleanup']){
+  const prefix=(kind==='monitor'?'m-':'c-')+id+'-';
+  if(instance.startsWith(prefix)){
+   const n=Number(instance.slice(prefix.length));
+   if(Number.isInteger(n)&&n>=0&&n<=1000)return {id,kind,n};
+  }
+ }
+ return null;
+}
+async function ensureInstance(env,id,instance){
+ const params=continuationParams(id,instance);
+ if(!params)throw new GenError('invalid_workflow_instance');
+ try{await env.GENERATE_WORKFLOW.create({id:instance,params});return true}
+ catch(e){try{const w=await env.GENERATE_WORKFLOW.get(instance);const st=await w.status();if(st?.status&&st.status!=='unknown')return true}catch{}return false}
+}
+async function transferWorkflow(env,id,parent,next,patch={}){
+ // Atomically assign exactly one successor. Retries and concurrent requests cannot
+ // overwrite an already-advanced pointer or launch another GPU.
+ const allow=new Set(['stage','detail','cleanup_target_stage','cleanup_detail','cleanup_attempt','monitor_started']);
+ const keys=Object.keys(patch);
+ if(keys.some(k=>!allow.has(k)))throw new GenError('invalid_handoff');
+ const row=await jobRow(env,id);if(!row?.active)return false;
+ if((row.workflow_instance||row.id)!==next){
+  if((row.workflow_instance||row.id)!==parent)return false;
+  const sql='UPDATE imagegen_jobs SET workflow_instance=?,updated=?'+(keys.length?','+keys.map(k=>k+'=?').join(','):'')+' WHERE id=? AND active=1 AND COALESCE(workflow_instance,id)=?';
+  const r=await env.OAUTH_DB.prepare(sql).bind(next,now(),...keys.map(k=>patch[k]),id,parent).run();
+  if(r.meta?.changes!==1)return false;
+ }
+ // The pointer is durable even if this creation call fails. Reconciliation
+ // can create the same successor without restarting generation.
+ if(!await ensureInstance(env,id,next))throw new GenError('workflow_handoff_pending');
+ return true;
+}
+async function scheduleCleanup(env,id,parent,finish,detail){
+ const row=await jobRow(env,id);if(!row?.active)return false;
+ const attempt=(Number(row.cleanup_attempt)||0)+1;
+ const next=continuationId(id,'cleanup',attempt);
+ return transferWorkflow(env,id,parent,next,{stage:'cleanup',detail:'獨立工作流程：正在釋放專屬 GPU',cleanup_target_stage:finish,cleanup_detail:String(detail||'').slice(0,350),cleanup_attempt:attempt});
+}
+async function recordJobFailure(env,id,error,phase){
+ const row=await jobRow(env,id);let code=failureCode(error);
+ if(row?.cancel_requested||code==='cancelled')return {finish:'cancelled',detail:'任務已取消'};
+ if(row?.stage==='running'){const p=readProgress(row);if(p?.phase)phase=p.phase;if(p?.stage==='failed')code=String(p.detail||code).slice(0,220)}
+ if(code==='progress_heartbeat_timeout'&&!readProgress(row))code='colab_process_not_started_or_no_report';
+ return {finish:'failed',detail:'[P'+phase+'] '+(failurePhaseLabels[phase]||'執行任務')+'：'+code};
+}
+async function pollModelOnce(env,id){
+ const row=await checkCancel(env,id);
+ if(now()-(row.monitor_started||row.created)>=1800)return {error:'generation_timeout'};
+ const fetched=await fetchJobProgress(env,id);
+ let p=readProgress(row);
+ if(fetched.p){if(!p||fetched.p.seq>=p.seq){p=fetched.p;await storePulledProgress(env,id,p)}}
+ else if(!p)await jobState(env,id,'running','主動讀取 Colab 狀態（'+(fetched.error||'pending')+'）');
+ if(p?.stage==='ready')return {ready:true};
+ if(p?.stage==='failed')return {error:'python_inference_failed'};
+ if(now()-(p?.received||row.monitor_started||row.created)>180)return {error:'progress_heartbeat_timeout'};
+ return {ready:false};
+}
+async function runMonitorBatch(env,id,instance,batch,step){
+ const owned=await step.do('verify monitor ownership',shortConfig,async()=>{
+  const row=await jobRow(env,id);return !!(row?.active&&row.workflow_instance===instance&&row.stage==='running')
+ });
+ if(!owned)return {skipped:true};
+ let ready=false;
+ try{
+  for(let i=0;i<MONITOR_BATCH_SIZE;i++){
+   const state=await step.do('read progress sample '+i,launchConfig,async()=>pollModelOnce(env,id));
+   if(state.error)throw new GenError(state.error);
+   if(state.ready){ready=true;break}
+   await step.sleep('next sample '+i,'10 seconds');
+  }
+ }catch(e){
+  const failure=await step.do('capture monitor failure',shortConfig,async()=>recordJobFailure(env,id,e,4));
+  await step.do('handoff to independent cleanup after monitor failure',shortConfig,async()=>scheduleCleanup(env,id,instance,failure.finish,failure.detail));
+  return {cleanup:true};
+ }
+ const next=ready?continuationId(id,'save'):continuationId(id,'monitor',batch+1);
+ await step.do('handoff to fresh workflow budget',shortConfig,async()=>transferWorkflow(env,id,instance,next,ready?{stage:'saving',detail:'傳輸並儲存圖片到 Google Drive'}:{}));
+ return {next,ready};
+}
+async function runSaveJob(env,id,instance,step){
+ const owned=await step.do('verify save ownership',shortConfig,async()=>{
+  const row=await jobRow(env,id);return !!(row?.active&&row.workflow_instance===instance&&row.stage==='saving')
+ });
+ if(!owned)return {skipped:true};
+ let finish='done',detail='圖片已儲存至您的 Google Drive';
+ try{
+  await step.do('save verified PNG to owner Drive',shortConfig,async()=>{await checkCancel(env,id);await saveResult(env,id);return true});
+ }catch(e){const f=await step.do('capture save failure',shortConfig,async()=>recordJobFailure(env,id,e,17));finish=f.finish;detail=f.detail}
+ await step.do('handoff saved or failed job to independent cleanup',shortConfig,async()=>scheduleCleanup(env,id,instance,finish,detail));
+ return {cleanup:true};
+}
+async function runCleanupJob(env,id,instance,step){
+ const initial=await step.do('verify cleanup ownership',shortConfig,async()=>{
+  const row=await jobRow(env,id);
+  if(!row?.active||row.workflow_instance!==instance||!['cleanup','cleanup_failed'].includes(row.stage))return null;
+  return {target:row.cleanup_target_stage||'failed',detail:row.cleanup_detail||'原任務未完成'};
+ });
+ if(!initial)return {skipped:true};
+ try{
+  await step.do('delete only job-owned GPU and verify independently',wfConfig,async()=>{
+   const row=await jobRow(env,id);
+   if(!row?.active)return true;
+   if(row.workflow_instance!==instance)throw new GenError('runtime_ownership_mismatch');
+   if(row.runtime)await cleanupRuntime(env,id);
+   return true;
+  });
+  await step.do('finalize job only after Google verification',shortConfig,async()=>{
+   const row=await jobRow(env,id);if(!row?.active)return true;
+   if(row.workflow_instance!==instance)throw new GenError('runtime_ownership_mismatch');
+   const finish=initial.target==='done'&&!row.result_file?'failed':initial.target;
+   await jobUpdate(env,id,{active:0,stage:finish,detail:initial.detail+'；已確認專屬 GPU 釋放',cipher:null,manifest:null});
+   return true;
+  });
+  return {gpu_released:true};
+ }catch(e){
+  await step.do('preserve cleanup lock and actual failure',shortConfig,async()=>{
+   const row=await jobRow(env,id);
+   if(row?.active&&row.workflow_instance===instance)await jobUpdate(env,id,{stage:'cleanup_failed',detail:'GPU 釋放未確認（'+failureCode(e)+'）；等待獨立清理重試'});
+   return true;
+  });
+  return {gpu_released:false,error:failureCode(e)};
+ }
+}
+async function reconcileJobs(env){
+ // Cron watchdog: process only the configured user's active job; no GPU creation
+ // except an already-authorized initial queued submission.
+ const email=String(env.ALLOWED_GOOGLE_EMAIL).trim().toLowerCase();
+ const result=await env.OAUTH_DB.prepare('SELECT id,stage,detail,active,workflow_instance,cleanup_target_stage,cleanup_detail,cleanup_attempt,updated,cancel_requested FROM imagegen_jobs WHERE email=? AND active=1 ORDER BY created LIMIT 3').bind(email).all();
+ for(const row of result.results||[]){
+  const id=row.id,instance=row.workflow_instance||id;
+  try{
+   if(row.stage==='cleanup_failed'){
+    if((Number(row.cleanup_attempt)||0)<MAX_AUTO_CLEANUP_ATTEMPTS&&now()-row.updated>=30)
+     await scheduleCleanup(env,id,instance,row.cleanup_target_stage||'failed',row.cleanup_detail||'原任務未完成');
+    continue;
+   }
+   let st;try{st=await (await env.GENERATE_WORKFLOW.get(instance)).status()}catch{}
+   if(!st||st.status==='unknown'){
+    if(continuationParams(id,instance)&&(instance!==id||row.stage==='queued'))await ensureInstance(env,id,instance);
+    // Never allocate a new runtime for a formerly running, now missing workflow.
+    if(instance===id&&row.stage!=='queued'&&now()-row.updated>180)await scheduleCleanup(env,id,instance,row.cancel_requested?'cancelled':'failed','背景工作流程失去聯繫');
+    continue;
+   }
+   if(TERMINAL_WORKFLOW.has(st.status)){
+    if(row.stage==='cleanup'&&(Number(row.cleanup_attempt)||0)>=MAX_AUTO_CLEANUP_ATTEMPTS){
+     await env.OAUTH_DB.prepare("UPDATE imagegen_jobs SET stage='cleanup_failed',detail=?,updated=? WHERE id=? AND active=1 AND workflow_instance=?").bind('GPU 清理自動重試已達上限；請按重試或確認 Google Runtime',now(),id,instance).run();
+     continue;
+    }
+    // A normal handoff already changed this pointer. CAS prevents premature cleanup.
+    await scheduleCleanup(env,id,instance,row.cleanup_target_stage||(row.cancel_requested?'cancelled':'failed'),row.cleanup_detail||'背景工作流程已結束；安全回收 GPU');
+   }
+  }catch{}
+ }
+}
+
 export class ImageGenerationWorkflow extends WorkflowEntrypoint{
  async run(event,step){
   let payload=event.payload; if(typeof payload==='string'){try{payload=JSON.parse(payload)}catch{payload=null}}
+  if(payload?.selfTestChain===true&&String(event.instanceId||'').startsWith('v2-no-gpu-chain-')){
+   const instance=String(event.instanceId);
+   if(payload.child===true)return await step.do('verify fresh child invocation without allocating GPU',shortConfig,async()=>({ok:true,no_gpu:true,version:GEN_VERSION,child:true}));
+   return await step.do('create separate child workflow without allocating GPU',shortConfig,async()=>{
+    const child=instance+'-child';
+    try{await this.env.GENERATE_WORKFLOW.create({id:child,params:{selfTestChain:true,child:true}})}catch(e){const w=await this.env.GENERATE_WORKFLOW.get(child);const st=await w.status();if(!st?.status||st.status==='unknown')throw e}
+    return {ok:true,no_gpu:true,child};
+   });
+  }
   if(payload?.selfTest===true||String(event.instanceId||'').startsWith('v2-no-gpu-selftest-')){
    // Exercise the real Cloudflare step validator, not only a local mock. No Colab calls.
    let oldConfig;
@@ -569,7 +742,7 @@ export class ImageGenerationWorkflow extends WorkflowEntrypoint{
    await step.sleep('verify durable wait','1 second');
    const db=await step.do('verify progress schema and database',shortConfig,async()=>{
     const r=await this.env.OAUTH_DB.prepare('SELECT 1 AS ok').first();
-    await this.env.OAUTH_DB.prepare('SELECT progress_json FROM imagegen_jobs LIMIT 1').first();
+    await this.env.OAUTH_DB.prepare('SELECT progress_json,workflow_instance,monitor_started,cleanup_detail FROM imagegen_jobs LIMIT 1').first();
     return {ok:r?.ok===1};
    });
    const transport=await step.do('verify runtime proxy and MCP status decoding',shortConfig,async()=>{
@@ -580,11 +753,20 @@ export class ImageGenerationWorkflow extends WorkflowEntrypoint{
     const p=normalizeRuntimeProgress(parseStatusOutput({stdout:JSON.stringify(x)}),'mcp_pull');
     return {ok:info.url==='https://test.r.colab.dev'&&rejected&&p?.bytes_done===40&&p?.mode==='mcp_pull',heartbeat_age:p?now()-p.received:null};
    });
-   return {ok:launch.ok&&db.ok&&transport.ok,no_gpu:true,version:GEN_VERSION,old_config:oldConfig,launch,db,transport};
+   const handoff=await step.do('verify bounded monitor and cleanup delegation',shortConfig,async()=>{
+    const id='12345678-1234-4123-8123-123456789012';
+    const m=continuationId(id,'monitor',2),c=continuationId(id,'cleanup',1);
+    return {ok:MONITOR_BATCH_SIZE===5&&continuationParams(id,m)?.n===2&&continuationParams(id,c)?.kind==='cleanup',polls_per_instance:MONITOR_BATCH_SIZE,separate_cleanup:m!==c};
+   });
+   return {ok:launch.ok&&db.ok&&transport.ok&&handoff.ok,no_gpu:true,version:GEN_VERSION,launch,db,transport,handoff};
   }
   const id=payload?.id;if(!jidOK(id))throw Error('invalid_job');
-  const env=this.env;
-  let finish='done',detail='圖片已儲存至您的 Google Drive；GPU 已釋放。',failurePhase=1;
+  const env=this.env,instance=String(event.instanceId||id);
+  if(payload?.kind==='monitor'&&instance===continuationId(id,'monitor',payload.n))return runMonitorBatch(env,id,instance,payload.n,step);
+  if(payload?.kind==='save'&&instance===continuationId(id,'save'))return runSaveJob(env,id,instance,step);
+  if(payload?.kind==='cleanup'&&instance===continuationId(id,'cleanup',payload.n))return runCleanupJob(env,id,instance,step);
+  if(instance!==id)throw new GenError('invalid_workflow_instance');
+  let failurePhase=1;
   try{
    await step.do('validate account and model source',shortConfig,async()=>{
     await checkCancel(env,id);
@@ -629,61 +811,14 @@ export class ImageGenerationWorkflow extends WorkflowEntrypoint{
     }
     return {time:now()};
    });
-   let ready=false;
-   for(let i=0;i<180;i++){
-    const state=await step.do('check model report '+i,shortConfig,async()=>{
-     const row=await checkCancel(env,id);
-     if(now()-launched.time>=1800)return {error:'generation_timeout'};
-     const fetched=await fetchJobProgress(env,id);
-     // The stored snapshot is durable across temporary read failures.
-     let p=readProgress(row);
-     if(fetched.p){
-      if(!p||fetched.p.seq>=p.seq){p=fetched.p;await storePulledProgress(env,id,p)}
-     }else if(!p){
-      await jobState(env,id,'running','主動讀取 Colab 狀態（'+(fetched.error||'pending')+'）');
-     }
-     if(p?.stage==='ready')return {ready:true};
-     if(p?.stage==='failed')return {error:'python_inference_failed'};
-     if(now()-(p?.received||launched.time)>180)return {error:'progress_heartbeat_timeout'};
-     return {ready:false};
-    });
-    if(state.error)throw new GenError(state.error);
-    if(state.ready){ready=true;break}
-    await step.sleep('wait model report '+i,'10 seconds');
-   }
-   if(!ready)throw new GenError('generation_timeout');
-   failurePhase=17;
-   await step.do('save PNG to owner Drive',shortConfig,async()=>{
-    await checkCancel(env,id);await jobState(env,id,'saving','傳輸並儲存圖片到 Google Drive');
-    await saveResult(env,id);return true;
-   });
+   await step.do('handoff initial launch to fresh monitor workflow',shortConfig,async()=>transferWorkflow(env,id,instance,continuationId(id,'monitor',0),{monitor_started:launched.time}));
+   return {monitor:true};
   }catch(e){
-   const failed=await step.do('record failure',{retries:{limit:2,delay:'5 seconds'},timeout:'1 minute'},async()=>{
-    const row=await jobRow(env,id);let error=failureCode(e),phase=failurePhase;
-    if(row?.cancel_requested||error==='cancelled')return {stage:'cancelled',detail:'任務已取消'};
-    if(row?.stage==='running'){const p=readProgress(row);if(p?.phase)phase=p.phase;if(p?.stage==='failed')error=String(p.detail||error).slice(0,220);}
-    if(error==='progress_heartbeat_timeout'&&!readProgress(row))error='colab_process_not_started_or_no_report';
-    return {stage:'failed',detail:'[P'+phase+'] '+(failurePhaseLabels[phase]||'執行任務')+'：'+error};
-   });
-   finish=failed.stage;detail=failed.detail;
+   const failure=await step.do('record initial phase failure',shortConfig,async()=>recordJobFailure(env,id,e,failurePhase));
+   await step.do('handoff initial failure to independent cleanup',shortConfig,async()=>scheduleCleanup(env,id,instance,failure.finish,failure.detail));
+   return {cleanup:true};
   }
-  try{
-   await step.do('delete only job-owned GPU and verify',wfConfig,async()=>{
-    await jobUpdate(env,id,{stage:'cleanup',detail:'正在釋放專屬 GPU Runtime',cleanup_target_stage:finish});
-    const row=await jobRow(env,id);
-    if(row?.runtime)await cleanupRuntime(env,id);
-    return true;
-   });
-   await step.do('finalize job',shortConfig,async()=>{
-    await jobUpdate(env,id,{active:0,stage:finish,detail,cipher:null,manifest:null});
-    return true;
-   });
-  }catch(e){
-   await step.do('record cleanup issue',shortConfig,async()=>{
-    await jobUpdate(env,id,{stage:'cleanup_failed',detail:'GPU 釋放未獲 Google 確認；請按重試清理，不會建立第二個 Runtime。',cleanup_target_stage:finish});
-    return true;
-   });
-  }
+
  }
 }
 async function ensureWorkflow(env,id){
@@ -729,9 +864,6 @@ async function handleGenAPI(req,env,u){
  const id=m[1],row=await jobRow(env,id);
  if(!row||row.email!==s.row.email)return json({error:'not_found'},404);
  if(req.method==='GET'&&!m[2]){
-  if(row.active&&!['cleanup_failed','queued'].includes(row.stage)){
-   try{const wf=await env.GENERATE_WORKFLOW.get(id);const st=await wf.status();if(['errored','terminated','complete'].includes(st.status)){await jobUpdate(env,id,{stage:'cleanup_failed',detail:'背景工作流程未完成清理；請重試 GPU 清理。',cleanup_target_stage:'failed'});return json(publicJob(await jobRow(env,id)))}}catch{}
-  }
   const v=publicJob(row);
   // The background Workflow reads and persists progress. Browser polls only D1,
   // preventing one GPU session from receiving concurrent status requests.
@@ -752,9 +884,6 @@ async function handleGenAPI(req,env,u){
  if(m[2]==='cancel'&&row.active){
   await jobUpdate(env,id,{cancel_requested:1,detail:'已要求取消，清理專屬 GPU'});
   // Do not terminate the durable workflow. It must finish cleanup even if the browser closes.
-  if(row.runtime===jobRuntime(id)&&row.stage==='running'){
-   try{const a=await accessFor(env,s);if(a.ok)await genFetch(COLAB_API+'/v1beta/'+row.runtime,a.token,{method:'DELETE'})}catch{}
-  }
   return json(publicJob(await jobRow(env,id)));
  }
  if(m[2]==='cleanup'&&row.active&&row.stage==='cleanup_failed'){
@@ -762,14 +891,14 @@ async function handleGenAPI(req,env,u){
   if(!row.cipher)return json({error:'cleanup_credentials_missing'},409);
   const data=await unseal(env,{sid_hash:'job:'+id,email:row.email,cipher:row.cipher});
   await jobUpdate(env,id,{cipher:await seal(env,'job:'+id,row.email,{...data,access:s.data.access,access_exp:s.data.access_exp,refresh:s.data.refresh,scopes:s.data.scopes})});
-  try{await cleanupRuntime(env,id);await jobUpdate(env,id,{stage:row.cleanup_target_stage||'failed',active:0,detail:'已確認專屬 GPU 釋放',cipher:null,manifest:null});return json(publicJob(await jobRow(env,id)))}
+  try{await scheduleCleanup(env,id,row.workflow_instance||id,row.cleanup_target_stage||'failed',row.cleanup_detail||'原任務未完成');return json(publicJob(await jobRow(env,id)),202)}
   catch(e){return json({error:'cleanup_not_confirmed'},502)}
  }
  return json({error:'invalid_job_action'},409);
 }
 
-const APP_JS="\n'use strict';\nconst $=id=>document.getElementById(id);\nconst labels={queued:'已排入佇列',checking:'驗證帳號及 GPU',provisioning:'申請 GPU',running:'執行模型',environment:'安裝環境',weights:'準備模型',loading:'載入模型',inference:'生成圖片',saving:'儲存 PNG',ready:'圖片已生成',cleanup:'釋放 GPU',done:'完成',failed:'任務失敗',cancelled:'已取消',cleanup_failed:'GPU 清理待確認'};\nconst phases=['等待提交','帳號 / GPU / MCP / Drive 檢查','配置 GPU','建立 Jupyter 工作階段','啟動 Python','安裝套件','匯入套件 / CUDA','比對模型清單','傳輸模型權重','驗證模型檔案','VRAM / NF4 測試','載入 Transformer','載入 Text Encoder','載入 VAE','組合 Pipeline','逐步推論','生成 PNG','上傳 Google Drive','釋放 GPU','完成'];\nconst levels=[2,5,10,16,20,24,29,33,36,56,59,62,69,74,78,81,92,95,98,100];\nfunction phaseOf(j){\n if(j.stage==='done')return 19;\n if(j.stage==='cleanup'||j.stage==='cleanup_failed')return 18;\n if(j.stage==='saving')return 17;\n if(j.cancel_requested)return 18;\n if(j.stage==='checking')return 1;\n if(j.stage==='provisioning')return /Jupyter/.test(j.detail)?3:2;\n if(Number.isInteger(j.progress_phase))return Math.max(4,Math.min(16,j.progress_phase));\n const d=j.progress_detail||'';\n if(j.progress_stage==='environment')return 5;\n if(j.progress_stage==='weights')return j.bytes_total?8:7;\n if(j.progress_stage==='loading')return /Transformer/.test(d)?11:/Text Encoder/.test(d)?12:/VAE/.test(d)?13:10;\n if(j.progress_stage==='inference')return 15;\n if(['saving','ready'].includes(j.progress_stage))return 16;\n if(j.stage==='running')return 4;\n return 0;\n}\nconst errors={workflow_step_config_invalid:'背景工作流程設定不相容',colab_process_not_started_or_no_report:'Colab Python 未啟動或未收到第一次回報',progress_heartbeat_timeout:'超過 3 分鐘未收到 Colab 心跳，已停止並清理專屬 GPU。',generation_timeout:'生圖超過 30 分鐘，已停止並清理專屬 GPU。',paid_colab_required:'Google 回報帳號未訂閱 Pro / Pro+；請確認付費方案及 Compute Units。',selected_gpu_or_shape_not_eligible:'所選 GPU／RAM 規格不適用於目前帳號，請改選支援的規格。',long_lived_token_required:'需要首次取得 Refresh Token，請重新授權。',auth_required:'Google 授權已過期，請重新登入。',invalid_csrf:'授權表單逾時，請重新整理。',active_job_exists:'已有任務進行中，請等待完成或取消。',unexpected_service_error:'服務發生未預期的錯誤；請查看執行狀態。',python_inference_failed:'Python 推論失敗，請查看詳細狀態。',cleanup_not_confirmed:'仍無法確認 GPU 已釋放；請再試一次或到 Colab 管理 Runtime。',mcp_not_ready:'官方 Colab MCP 尚未可用；未啟動 GPU。請先檢查 Google Cloud 專案的 Colab API 與 OAuth 授權。'};\nlet current=null,lastPhase=0,lastProgress=0,lastJobId='',lastPoll=0,initial=false,pending=null,timer=null,lastImage='',polling=false,availableSpecs=[];\nfunction setMsg(message,warning=false){$('message').textContent=message||'';$('message').className=warning?'alert warn':'alert';}\nfunction setBusy(v){$('generate').disabled=v||!initial||!availableSpecs.some(x=>x.gpu===$('gpu').value&&x.shape===$('shape').value);for(const el of $('generate-form').querySelectorAll('textarea,input,select'))el.disabled=v;}\nfunction fmtTime(t){return t?new Date(t*1000).toLocaleString('zh-TW',{hour12:false}):''}\nasync function call(url,options={}){\n const r=await fetch(url,{credentials:'same-origin',cache:'no-store',...options,headers:{Accept:'application/json',...(options.headers||{})}});\n let x;try{x=await r.json()}catch{throw Error('伺服器未回傳 JSON (HTTP '+r.status+')')}\n if(!r.ok){const e=Error(errors[x.error]||x.error||('HTTP '+r.status));e.data=x;e.status=r.status;throw e}\n return x;\n}\nasync function bootstrap(){return call('/api/bootstrap')}\nfunction draw(j){\n if(lastJobId!==j.id){lastJobId=j.id;lastPhase=0;lastProgress=0;}\n current=j;lastPoll=Date.now();setBusy(j.active);\n const terminal=['failed','cancelled'].includes(j.stage),pause=j.cancel_requested||j.stage==='cleanup_failed';\n const phase=terminal?Math.max(j.last_progress_phase||0,lastPhase):phaseOf(j);\n const key=j.active&&j.cancel_requested?'cancelled':j.progress_stage||j.stage;\n $('badge').textContent=j.active&&j.cancel_requested?'取消／清理中':terminal||j.stage==='cleanup_failed'?labels[j.stage]:phases[phase]||labels[key]||key;\n $('badge').dataset.state=j.stage;\n let n=levels[phase]||0;\n if(phase===8&&j.bytes_total)n=36+Math.round(19*Math.min(1,(j.bytes_done||0)/j.bytes_total));\n if(phase===15&&j.total)n=81+Math.round(10*Math.min(1,(j.step||0)/j.total));\n if(terminal&&phase>lastPhase){lastPhase=phase;lastProgress=Math.max(lastProgress,levels[phase]||0)}\n if(!terminal&&!pause){lastProgress=Math.max(lastProgress,n);lastPhase=Math.max(lastPhase,phase)}\n $('bar').value=j.stage==='done'?100:lastProgress;\n $('percent').textContent=j.stage==='done'?'100%':terminal?'已停止':Math.min(99,lastProgress)+'%';\n $('detail').textContent=j.active&&j.cancel_requested?'已要求取消，等待專屬 GPU 釋放':(errors[j.progress_detail]||j.progress_detail||errors[j.detail]||j.detail||'');\n const measures=[j.gpu?'GPU '+j.gpu:'',j.source?'模型：'+j.source:'',Number.isFinite(j.vram_mb)?'VRAM '+j.vram_mb+' MiB':'',j.bytes_total?'權重 '+((j.bytes_done||0)/1e9).toFixed(2)+' / '+(j.bytes_total/1e9).toFixed(2)+' GB':'',j.files_total?'檔案 '+(j.files_done||0)+' / '+j.files_total:'',j.total?'推論 '+(j.step||0)+' / '+j.total:'','建立：'+fmtTime(j.created)];\n $('meta').textContent=measures.filter(Boolean).join(' · ');\n const list=$('phase-list');list.replaceChildren();\n if(!terminal||phase>0)for(let i=1;i<phases.length;i++){\n  const el=document.createElement('div');\n  const state=i<phase?'✓':i===phase?(j.stage==='done'?'✓':terminal?'■':'●'):'○';\n  el.textContent=state+' '+phases[i];el.style.color=i===phase?'#9ed4ff':i<phase?'#83c7a0':'#8291a7';\n  if(i===phase)el.style.fontWeight='700';\n  list.appendChild(el);\n }\n updateLive();\n if(j.active&&!j.cancel_requested&&!j.cleanup_required)setMsg('任務執行中，進度將自動更新。');\n $('cancel').hidden=!j.active||j.cancel_requested||j.stage==='cleanup'||j.stage==='cleanup_failed';\n $('cleanup').hidden=!j.cleanup_required;\n $('retry').hidden=j.stage!=='queued';\n if(j.has_image&&j.image!==lastImage){\n  lastImage=j.image;$('image').src=j.image;$('image').hidden=false;$('placeholder').hidden=true;$('download').href=j.image;$('download').download='imagegen-'+j.id+'.png';$('download').hidden=false;$('drive').href=j.drive_url;$('drive').hidden=false;\n }else if(!j.has_image&&lastImage){lastImage='';$('image').removeAttribute('src');$('image').hidden=true;$('placeholder').hidden=false;$('download').hidden=true;$('drive').hidden=true}\n if(!j.active){clearTimeout(timer);timer=null;pending=null;if(j.stage==='done')setMsg('生圖完成，PNG 已存入您的 Google Drive。');else if(j.stage==='cancelled')setMsg('任務已取消，GPU 已確認釋放。');else setMsg(errors[j.detail]||'任務未完成：'+j.detail,true);}\n else if(j.cleanup_required){clearTimeout(timer);timer=null;setMsg('GPU 清理尚未確認，請重試清理。新任務暫時鎖定。',true)}\n else if(j.cancel_requested)setMsg('正在取消；等待後端確認 GPU 已釋放。');\n}\nfunction updateLive(){\n if(!current)return;\n const j=current,now=Math.floor(Date.now()/1000),elapsed=Math.max(0,now-j.created);\n const fmt=s=>Math.floor(s/60)+' 分 '+s%60+' 秒';\n const last=j.report_received||j.report_updated||0,age=last?Math.max(0,now-last):null;\n const status=j.stage==='running'&&!j.cancel_requested?(last?(age>45?'Colab 狀態可能已停滯（'+age+' 秒未收到新回報）':'Colab 最後心跳 '+age+' 秒前'):(j.report_error||'等待後端首次讀取 Colab 狀態；不虛增進度')):'後端狀態 '+fmtTime(j.updated);\n $('live').textContent=(j.active?'已執行 '+fmt(elapsed)+' · ':'')+status+(j.active&&Date.now()-lastPoll>25000?' · 網頁查詢暫未更新':'');\n $('live').style.color=j.active&&j.stage==='running'&&(age===null||age>45)?'#f3c28a':'#91a2b9';\n}\nsetInterval(updateLive,1000);\nfunction schedule(){clearTimeout(timer);if(current?.active&&!current.cleanup_required)timer=setTimeout(poll,5000)}\nasync function poll(){\n if(polling||!current?.id)return;\n polling=true;\n try{const j=await call('/api/jobs/'+current.id);draw(j)}\n catch(e){setMsg(e.status===401?'授權已過期，請重新登入。原生圖流程仍由後端處理。':'暫時無法查詢進度，正在重試：'+e.message,true);if(e.status===401){$('login').hidden=false;current=null}}\n finally{polling=false;schedule()}\n}\nasync function action(name){\n if(!current)return;const id=current.id;\n try{const b=await bootstrap();const j=await call('/api/jobs/'+id+'/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csrf:b.csrf})});draw(j);schedule()}\n catch(e){setMsg(e.message,true)}\n}\n$('cancel').onclick=()=>action('cancel');$('cleanup').onclick=()=>action('cleanup');$('retry').onclick=()=>action('retry');\n$('generate-form').onsubmit=async evt=>{\n evt.preventDefault();if(current?.active||!initial)return;\n setBusy(true);setMsg('提交任務並驗證 Colab 資格…');\n try{\n  const b=await bootstrap();if(!b.refresh_available){$('login').hidden=false;throw Error(errors.long_lived_token_required)}\n  const p={id:pending?.id||crypto.randomUUID(),prompt:$('prompt').value.trim(),gpu:$('gpu').value,shape:$('shape').value,width:+$('width').value,height:+$('height').value,steps:+$('steps').value,seed:+$('seed').value,allow_compute:true};\n  pending=p;\n  const j=await call('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...p,csrf:b.csrf})});\n  draw(j);schedule();\n }catch(e){if(e.data?.job){draw(e.data.job);schedule()}else{setBusy(false);setMsg(e.message+'；無法確認是否提交時，再按開始會使用同一任務 ID。',true);if(e.status===401)$('login').hidden=false;}}\n};\n$('random-seed').onclick=()=>{$('seed').value=crypto.getRandomValues(new Uint32Array(1))[0]};\n\nfunction updateAvailable(){\n const gpu=$('gpu').value,shape=$('shape').value;\n const ok=availableSpecs.some(x=>x.gpu===gpu&&x.shape===shape);\n $('generate').disabled=!initial||!ok||!!current?.active;\n if(initial&&!ok)$('preflight').textContent='目前選擇的 GPU／RAM 組合不可用；請選擇其他組合。';\n else if(initial)$('preflight').textContent='付費 Colab、MCP 與所選 GPU 資格已確認。請自行確認 Compute Units 餘額。';\n}\n$('gpu').onchange=updateAvailable;$('shape').onchange=updateAvailable;\n(async()=>{try{\n const b=await bootstrap();$('account').textContent=b.account;$('auth-status').textContent=b.refresh_available?'已登入 · OAuth 自動續期':'短效授權 · 需重新授權';\n const j=b.jobs.find(x=>x.active)||b.jobs[0];if(j){draw(j);if(j.active)poll();else schedule()}\n if(!b.refresh_available){$('login').hidden=false;setMsg(errors.long_lived_token_required,true);$('preflight').textContent='請先取得長效 OAuth 授權。';return}\n const v=await call('/api/preflight');availableSpecs=v.specs||[];\n initial=v.paid&&v.mcp_ready&&availableSpecs.length>0;\n if(!v.paid)$('preflight').textContent=errors.paid_colab_required;\n else if(!v.mcp_ready)$('preflight').textContent=errors.mcp_not_ready+' '+(v.mcp_error||'');\n else if(!availableSpecs.length)$('preflight').textContent='目前沒有可用的 GPU 規格。';\n if(initial){\n  // Never upgrade automatically to a more expensive accelerator.\n  const chosen=availableSpecs.find(x=>x.gpu===$('gpu').value&&x.shape===$('shape').value)||\n   availableSpecs.find(x=>x.gpu===$('gpu').value)||availableSpecs.find(x=>x.gpu==='T4'&&x.shape==='SHAPE_HIGHMEM')||availableSpecs.find(x=>x.gpu==='T4');\n  if(chosen){$('gpu').value=chosen.gpu;$('shape').value=chosen.shape}\n  for(const o of $('gpu').options)o.disabled=!availableSpecs.some(x=>x.gpu===o.value);\n  updateAvailable();\n }\n setBusy(!!current?.active);\n if(initial)updateAvailable();\n}catch(e){$('preflight').textContent='資格檢查失敗：'+e.message;setMsg(e.message,true);if(e.status===401)$('login').hidden=false}})();\n\n";
-export default {async fetch(req,env){
+const APP_JS="\n'use strict';\nconst $=id=>document.getElementById(id);\nconst labels={queued:'已排入佇列',checking:'驗證帳號及 GPU',provisioning:'申請 GPU',running:'執行模型',environment:'安裝環境',weights:'準備模型',loading:'載入模型',inference:'生成圖片',saving:'儲存 PNG',ready:'圖片已生成',cleanup:'釋放 GPU',done:'完成',failed:'任務失敗',cancelled:'已取消',cleanup_failed:'GPU 清理待確認'};\nconst phases=['等待提交','帳號 / GPU / MCP / Drive 檢查','配置 GPU','建立 Jupyter 工作階段','啟動 Python','安裝套件','匯入套件 / CUDA','比對模型清單','傳輸模型權重','驗證模型檔案','VRAM / NF4 測試','載入 Transformer','載入 Text Encoder','載入 VAE','組合 Pipeline','逐步推論','生成 PNG','上傳 Google Drive','釋放 GPU','完成'];\nconst levels=[2,5,10,16,20,24,29,33,36,56,59,62,69,74,78,81,92,95,98,100];\nfunction phaseOf(j){\n if(j.stage==='done')return 19;\n if(j.stage==='cleanup'||j.stage==='cleanup_failed')return 18;\n if(j.stage==='saving')return 17;\n if(j.cancel_requested)return 18;\n if(j.stage==='checking')return 1;\n if(j.stage==='provisioning')return /Jupyter/.test(j.detail)?3:2;\n if(Number.isInteger(j.progress_phase))return Math.max(4,Math.min(16,j.progress_phase));\n const d=j.progress_detail||'';\n if(j.progress_stage==='environment')return 5;\n if(j.progress_stage==='weights')return j.bytes_total?8:7;\n if(j.progress_stage==='loading')return /Transformer/.test(d)?11:/Text Encoder/.test(d)?12:/VAE/.test(d)?13:10;\n if(j.progress_stage==='inference')return 15;\n if(['saving','ready'].includes(j.progress_stage))return 16;\n if(j.stage==='running')return 4;\n return 0;\n}\nconst errors={workflow_step_config_invalid:'背景工作流程設定不相容',colab_process_not_started_or_no_report:'Colab Python 未啟動或未收到第一次回報',progress_heartbeat_timeout:'超過 3 分鐘未收到 Colab 心跳，已停止並清理專屬 GPU。',generation_timeout:'生圖超過 30 分鐘，已停止並清理專屬 GPU。',paid_colab_required:'Google 回報帳號未訂閱 Pro / Pro+；請確認付費方案及 Compute Units。',selected_gpu_or_shape_not_eligible:'所選 GPU／RAM 規格不適用於目前帳號，請改選支援的規格。',long_lived_token_required:'需要首次取得 Refresh Token，請重新授權。',auth_required:'Google 授權已過期，請重新登入。',invalid_csrf:'授權表單逾時，請重新整理。',active_job_exists:'已有任務進行中，請等待完成或取消。',unexpected_service_error:'服務發生未預期的錯誤；請查看執行狀態。',python_inference_failed:'Python 推論失敗，請查看詳細狀態。',cleanup_not_confirmed:'仍無法確認 GPU 已釋放；請再試一次或到 Colab 管理 Runtime。',mcp_not_ready:'官方 Colab MCP 尚未可用；未啟動 GPU。請先檢查 Google Cloud 專案的 Colab API 與 OAuth 授權。'};\nlet current=null,lastPhase=0,lastProgress=0,lastJobId='',lastPoll=0,initial=false,pending=null,timer=null,lastImage='',polling=false,availableSpecs=[];\nfunction setMsg(message,warning=false){$('message').textContent=message||'';$('message').className=warning?'alert warn':'alert';}\nfunction setBusy(v){$('generate').disabled=v||!initial||!availableSpecs.some(x=>x.gpu===$('gpu').value&&x.shape===$('shape').value);for(const el of $('generate-form').querySelectorAll('textarea,input,select'))el.disabled=v;}\nfunction fmtTime(t){return t?new Date(t*1000).toLocaleString('zh-TW',{hour12:false}):''}\nasync function call(url,options={}){\n const r=await fetch(url,{credentials:'same-origin',cache:'no-store',...options,headers:{Accept:'application/json',...(options.headers||{})}});\n let x;try{x=await r.json()}catch{throw Error('伺服器未回傳 JSON (HTTP '+r.status+')')}\n if(!r.ok){const e=Error(errors[x.error]||x.error||('HTTP '+r.status));e.data=x;e.status=r.status;throw e}\n return x;\n}\nasync function bootstrap(){return call('/api/bootstrap')}\nfunction draw(j){\n if(lastJobId!==j.id){lastJobId=j.id;lastPhase=0;lastProgress=0;}\n current=j;lastPoll=Date.now();setBusy(j.active);\n const terminal=['failed','cancelled'].includes(j.stage),cleaning=['cleanup','cleanup_failed'].includes(j.stage)||(j.active&&j.cancel_requested),pause=cleaning;\n const phase=terminal||cleaning?Math.max(j.last_progress_phase||0,lastPhase):phaseOf(j);\n const key=j.active&&j.cancel_requested?'cancelled':j.progress_stage||j.stage;\n $('badge').textContent=j.active&&j.cancel_requested?'取消／清理中':terminal||cleaning?labels[j.stage]:phases[phase]||labels[key]||key;\n $('badge').dataset.state=j.stage;\n let n=levels[phase]||0;\n if(phase===8&&j.bytes_total)n=36+Math.round(19*Math.min(1,(j.bytes_done||0)/j.bytes_total));\n if(phase===15&&j.total)n=81+Math.round(10*Math.min(1,(j.step||0)/j.total));\n if((terminal||cleaning)&&phase>=lastPhase){lastPhase=phase;lastProgress=Math.max(lastProgress,n)}\n if(!terminal&&!pause){lastProgress=Math.max(lastProgress,n);lastPhase=Math.max(lastPhase,phase)}\n $('bar').value=j.stage==='done'?100:lastProgress;\n $('percent').textContent=j.stage==='done'?'100%':terminal?'已停止':cleaning?'GPU 清理中 · 生圖 '+Math.min(99,lastProgress)+'%':Math.min(99,lastProgress)+'%';\n $('detail').textContent=j.active&&j.cancel_requested?'已要求取消，等待專屬 GPU 釋放':(terminal||cleaning?(errors[j.detail]||j.detail||''):(errors[j.progress_detail]||j.progress_detail||errors[j.detail]||j.detail||''));\n const measures=[j.gpu?'GPU '+j.gpu:'',j.source?'模型：'+j.source:'',Number.isFinite(j.vram_mb)?'VRAM '+j.vram_mb+' MiB':'',j.bytes_total?'權重 '+((j.bytes_done||0)/1e9).toFixed(2)+' / '+(j.bytes_total/1e9).toFixed(2)+' GB':'',j.files_total?'檔案 '+(j.files_done||0)+' / '+j.files_total:'',j.total?'推論 '+(j.step||0)+' / '+j.total:'','建立：'+fmtTime(j.created)];\n $('meta').textContent=measures.filter(Boolean).join(' · ');\n const list=$('phase-list');list.replaceChildren();\n if(!terminal||phase>0)for(let i=1;i<phases.length;i++){\n  const el=document.createElement('div');\n  const state=i===18&&cleaning?'●':i===18&&terminal?'✓':i<phase?'✓':i===phase?(j.stage==='done'?'✓':terminal||cleaning?'■':'●'):'○';\n  el.textContent=state+' '+phases[i];el.style.color=i===phase?'#9ed4ff':i<phase?'#83c7a0':'#8291a7';\n  if(i===phase)el.style.fontWeight='700';\n  list.appendChild(el);\n }\n updateLive();\n if(j.active&&!j.cancel_requested&&!j.cleanup_required)setMsg('任務執行中，進度將自動更新。');\n $('cancel').hidden=!j.active||j.cancel_requested||j.stage==='cleanup'||j.stage==='cleanup_failed';\n $('cleanup').hidden=!j.cleanup_required;\n $('retry').hidden=j.stage!=='queued';\n if(j.has_image&&j.image!==lastImage){\n  lastImage=j.image;$('image').src=j.image;$('image').hidden=false;$('placeholder').hidden=true;$('download').href=j.image;$('download').download='imagegen-'+j.id+'.png';$('download').hidden=false;$('drive').href=j.drive_url;$('drive').hidden=false;\n }else if(!j.has_image&&lastImage){lastImage='';$('image').removeAttribute('src');$('image').hidden=true;$('placeholder').hidden=false;$('download').hidden=true;$('drive').hidden=true}\n if(!j.active){clearTimeout(timer);timer=null;pending=null;if(j.stage==='done')setMsg('生圖完成，PNG 已存入您的 Google Drive。');else if(j.stage==='cancelled')setMsg('任務已取消，GPU 已確認釋放。');else setMsg(errors[j.detail]||'任務未完成：'+j.detail,true);}\n else if(j.cleanup_required){clearTimeout(timer);timer=null;setMsg(j.cleanup_retry_remaining>0?'GPU 清理尚未確認，系統會自動重試（剩餘 '+j.cleanup_retry_remaining+' 次）；確認釋放前不會新建 GPU。':'GPU 清理自動重試已達上限，請按重試；確認釋放前不會新建 GPU。',true)}\n else if(j.cancel_requested)setMsg('正在取消；等待後端確認 GPU 已釋放。');\n}\nfunction updateLive(){\n if(!current)return;\n const j=current,now=Math.floor(Date.now()/1000),elapsed=Math.max(0,now-j.created);\n const fmt=s=>Math.floor(s/60)+' 分 '+s%60+' 秒';\n const last=j.report_received||j.report_updated||0,age=last?Math.max(0,now-last):null;\n const status=j.stage==='running'&&!j.cancel_requested?(last?(age>45?'Colab 狀態可能已停滯（'+age+' 秒未收到新回報）':'Colab 最後心跳 '+age+' 秒前'):(j.report_error||'等待後端首次讀取 Colab 狀態；不虛增進度')):'後端狀態 '+fmtTime(j.updated);\n $('live').textContent=(j.active?'已執行 '+fmt(elapsed)+' · ':'')+status+(j.active&&Date.now()-lastPoll>25000?' · 網頁查詢暫未更新':'');\n $('live').style.color=j.active&&j.stage==='running'&&(age===null||age>45)?'#f3c28a':'#91a2b9';\n}\nsetInterval(updateLive,1000);\nfunction schedule(){clearTimeout(timer);if(current?.active)timer=setTimeout(poll,current.cleanup_required?10000:5000)}\nasync function poll(){\n if(polling||!current?.id)return;\n polling=true;\n try{const j=await call('/api/jobs/'+current.id);draw(j)}\n catch(e){setMsg(e.status===401?'授權已過期，請重新登入。原生圖流程仍由後端處理。':'暫時無法查詢進度，正在重試：'+e.message,true);if(e.status===401){$('login').hidden=false;current=null}}\n finally{polling=false;schedule()}\n}\nasync function action(name){\n if(!current)return;const id=current.id;\n try{const b=await bootstrap();const j=await call('/api/jobs/'+id+'/'+name,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({csrf:b.csrf})});draw(j);schedule()}\n catch(e){setMsg(e.message,true)}\n}\n$('cancel').onclick=()=>action('cancel');$('cleanup').onclick=()=>action('cleanup');$('retry').onclick=()=>action('retry');\n$('generate-form').onsubmit=async evt=>{\n evt.preventDefault();if(current?.active||!initial)return;\n setBusy(true);setMsg('提交任務並驗證 Colab 資格…');\n try{\n  const b=await bootstrap();if(!b.refresh_available){$('login').hidden=false;throw Error(errors.long_lived_token_required)}\n  const p={id:pending?.id||crypto.randomUUID(),prompt:$('prompt').value.trim(),gpu:$('gpu').value,shape:$('shape').value,width:+$('width').value,height:+$('height').value,steps:+$('steps').value,seed:+$('seed').value,allow_compute:true};\n  pending=p;\n  const j=await call('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...p,csrf:b.csrf})});\n  draw(j);schedule();\n }catch(e){if(e.data?.job){draw(e.data.job);schedule()}else{setBusy(false);setMsg(e.message+'；無法確認是否提交時，再按開始會使用同一任務 ID。',true);if(e.status===401)$('login').hidden=false;}}\n};\n$('random-seed').onclick=()=>{$('seed').value=crypto.getRandomValues(new Uint32Array(1))[0]};\n\nfunction updateAvailable(){\n const gpu=$('gpu').value,shape=$('shape').value;\n const ok=availableSpecs.some(x=>x.gpu===gpu&&x.shape===shape);\n $('generate').disabled=!initial||!ok||!!current?.active;\n if(initial&&!ok)$('preflight').textContent='目前選擇的 GPU／RAM 組合不可用；請選擇其他組合。';\n else if(initial)$('preflight').textContent='付費 Colab、MCP 與所選 GPU 資格已確認。請自行確認 Compute Units 餘額。';\n}\n$('gpu').onchange=updateAvailable;$('shape').onchange=updateAvailable;\n(async()=>{try{\n const b=await bootstrap();$('account').textContent=b.account;$('auth-status').textContent=b.refresh_available?'已登入 · OAuth 自動續期':'短效授權 · 需重新授權';\n const j=b.jobs.find(x=>x.active)||b.jobs[0];if(j){draw(j);if(j.active)poll();else schedule()}\n if(!b.refresh_available){$('login').hidden=false;setMsg(errors.long_lived_token_required,true);$('preflight').textContent='請先取得長效 OAuth 授權。';return}\n const v=await call('/api/preflight');availableSpecs=v.specs||[];\n initial=v.paid&&v.mcp_ready&&availableSpecs.length>0;\n if(!v.paid)$('preflight').textContent=errors.paid_colab_required;\n else if(!v.mcp_ready)$('preflight').textContent=errors.mcp_not_ready+' '+(v.mcp_error||'');\n else if(!availableSpecs.length)$('preflight').textContent='目前沒有可用的 GPU 規格。';\n if(initial){\n  // Never upgrade automatically to a more expensive accelerator.\n  const chosen=availableSpecs.find(x=>x.gpu===$('gpu').value&&x.shape===$('shape').value)||\n   availableSpecs.find(x=>x.gpu===$('gpu').value)||availableSpecs.find(x=>x.gpu==='T4'&&x.shape==='SHAPE_HIGHMEM')||availableSpecs.find(x=>x.gpu==='T4');\n  if(chosen){$('gpu').value=chosen.gpu;$('shape').value=chosen.shape}\n  for(const o of $('gpu').options)o.disabled=!availableSpecs.some(x=>x.gpu===o.value);\n  updateAvailable();\n }\n setBusy(!!current?.active);\n if(initial)updateAvailable();\n}catch(e){$('preflight').textContent='資格檢查失敗：'+e.message;setMsg(e.message,true);if(e.status===401)$('login').hidden=false}})();\n\n";
+export default {async scheduled(controller,env,ctx){await reconcileJobs(env)},async fetch(req,env){
  const u=new URL(req.url);if(u.origin!==BASE)return json({error:'invalid_origin'},403);if(u.pathname==='/imagegen-app.js'&&req.method==='GET')return new Response(APP_JS,{headers:{...headers,'Content-Type':'application/javascript; charset=utf-8'}});if(u.pathname.startsWith('/job-progress/')){try{return await receiveProgress(req,env,u.pathname.slice(14))}catch{return json({error:'progress_write_failed'},502)}}if(u.pathname.startsWith('/model-file/')){try{const m=u.pathname.match(/^\/model-file\/([a-f0-9-]{36})\/([A-Za-z0-9_-]+)$/);return m?await serveModelFile(req,env,m[1],m[2]):json({error:'not_found'},404)}catch{return json({error:'model_transfer_failed'},502)}}if(u.pathname.startsWith('/api/')){try{return await handleGenAPI(req,env,u)}catch(e){return json({error:safeError(e)},e instanceof GenError?e.status:502)}}if(u.pathname==='/'&&req.method==='GET')return new Response(null,{status:303,headers:{...headers,Location:BASE+'/session'}});if(u.pathname==='/session/action'&&req.method==='POST'){try{return await sessionAction(req,env)}catch{return json({error:'session_action_failed'},502)}}if(u.pathname==='/session'&&req.method==='GET'){try{const s=await readSession(req,env);if(!s){if(requestCookie(req,LOGOUT_COOKIE)==='1'||u.searchParams.get('manual')==='1')return await sessionPage(env,null);return silentRedirect();}if(s.data.access_exp<=now()+60){const a=await accessFor(env,s);if(!a.ok){if(['reauthorization_required','refresh_token_missing'].includes(a.reason))return silentRedirect();return await sessionPage(env,s,a,[],502);}return await sessionPage(env,s,{ok:true,access_token_refreshed:a.refreshed,refresh_token_available:goodToken(s.data.refresh)});}return await sessionPage(env,s)}catch{return json({error:'session_store_unavailable'},503)}}if(req.method==='GET'&&(u.pathname==='/auth/google/start'||u.pathname==='/auth/google/silent'||u.pathname==='/deploy/notebook')){try{const existing=await readSession(req,env);if(existing&&!(u.pathname==='/auth/google/start'&&!goodToken(existing.data.refresh))&&!(u.pathname==='/auth/google/silent'&&existing.data.access_exp<=now()+60))return new Response(null,{status:303,headers:{...headers,Location:BASE+'/session'}})}catch{return json({error:'session_store_unavailable'},503)}}const deploying=u.pathname==='/deploy/notebook/start'&&req.method==='POST';if(deploying){const origin=req.headers.get('Origin');const site=req.headers.get('Sec-Fetch-Site');if(u.origin!==BASE||(origin&&origin!=='null'&&origin!==BASE)||(site&&site!=='same-origin'))return json({error:'invalid_origin',retry:BASE+'/deploy/notebook'},403);if((!origin||origin==='null')&&site!=='same-origin')return json({error:'invalid_origin',retry:BASE+'/deploy/notebook'},403);let csrf;try{csrf=(await req.formData()).get('csrf')}catch{return json({error:'invalid_deploy_form',retry:BASE+'/deploy/notebook'},400)}if(!ready(env))return json({error:'oauth_not_configured'},503);const reason=await validateDeployToken(env,csrf);if(reason)return json({error:'invalid_deploy_csrf',reason,retry:BASE+'/deploy/notebook?v=130'},403);}if(req.method!=='GET'&&!deploying)return json({error:'method_not_allowed'},405);if(u.pathname==='/deploy/notebook'&&req.method==='GET'){if(u.origin!==BASE)return json({error:'invalid_origin'},403);if(!ready(env))return json({error:'oauth_not_configured'},503);return deployPage(env);}
  if(u.pathname==='/'||u.pathname==='/health')return json({service:'ai-image-generator-free',version:GEN_VERSION+'-auto-colab',status:'online',oauth_ready:ready(env),config:config(env),callback:CALLBACK,gpu:'T4',width:768,height:1280,model:'Z-Image-Turbo',generation_enabled:!!env.GENERATE_WORKFLOW,mcp_probe_enabled:true,paid_colab_required:true,automatic_workflow:!!env.GENERATE_WORKFLOW,token_persistence:!!env.OAUTH_DB,session_endpoint:BASE+'/session',silent_oauth_enabled:true,oauth_strategy:'refresh_then_prompt_none',notebook_mode:true,notebook_deploy_enabled:true,requested_scopes:SCOPES.split(' ')},200,req.headers.get('Origin')==='https://sharnchen.github.io'?{'Access-Control-Allow-Origin':'https://sharnchen.github.io','Vary':'Origin'}:{});
  if(u.pathname==='/auth/google/start'||u.pathname==='/auth/google/silent'||deploying){
