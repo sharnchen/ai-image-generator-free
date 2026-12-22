@@ -810,9 +810,14 @@ export class ImageGenerationWorkflow extends WorkflowEntrypoint{
     let session=null;
     for(const row of rows.results||[]){try{const data=await unseal(env,row);if(goodToken(data.refresh)&&allScopes(data.scopes)){const ss={row,data};const token=await accessFor(env,ss);if(token.ok){session=ss;break}}}catch{}}
     if(!session)throw new GenError('auth_required',401);
-    const cfg={prompt:'A serene mountain lake at sunrise, landscape photography',gpu:'L4',shape:'SHAPE_HIGHMEM',width:512,height:512,steps:4,seed:42,count:2,keep_warm:false,build_cache:true,verify_cache:true,fast:true};
+    const auth=await accessFor(env,session);if(!auth.ok)throw new GenError('auth_required',401);
+    const specs=await colabJSON('/v1beta/runtimespecs',auth.token);
+    const eligible=(specs.runtimeSpecs||[]).filter(x=>x.eligible&&x.key?.variant==='VARIANT_GPU'&&x.key?.shape==='SHAPE_STANDARD');
+    const selected=eligible.find(x=>x.key.accelerator==='L4')||eligible.find(x=>x.key.accelerator==='T4');
+    if(!selected)throw new GenError('selected_gpu_or_shape_not_eligible');
+    const cfg={prompt:'A serene mountain lake at sunrise, landscape photography',gpu:selected.key.accelerator,shape:'SHAPE_STANDARD',width:512,height:512,steps:4,seed:42,count:2,keep_warm:false,build_cache:true,verify_cache:true,fast:true};
     await makeFastJob(env,jobId,session,cfg);
-    const accepted=await ensureWorkflow(env,jobId);return {jobId,accepted,one_gpu:true,keep_warm:false};
+    const accepted=await ensureWorkflow(env,jobId);return {jobId,accepted,one_gpu:true,keep_warm:false,gpu:cfg.gpu,shape:cfg.shape};
    });
   }
   if(payload?.selfTestFolder===true&&/^v2-no-gpu-folder-\d{13}$/.test(String(event.instanceId||'')))return testOutputFolder(this.env,step,String(event.instanceId));
